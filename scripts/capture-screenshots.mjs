@@ -44,7 +44,10 @@ try{
  await page.getByRole('button',{name:'甘特图',exact:true}).click();await page.getByRole('button',{name:'周',exact:true}).click();
  const firstBar=page.locator('.gantt-bar').first(),before=(await get()).tasks[0].start;await firstBar.focus();await firstBar.press('ArrowRight');await page.waitForFunction(async old=>(await fetch('/api/state').then(r=>r.json())).tasks[0].start!==old,before);report.checks.push('Gantt keyboard reschedule persisted');await shot('04-gantt.png');
  await page.getByRole('button',{name:'情况说明',exact:true}).click();const editor=page.getByRole('textbox',{name:'情况说明编辑器'});await editor.waitFor();
- await editor.fill('演示自动保存验证');await page.waitForFunction(async()=>{const s=await fetch('/api/state').then(r=>r.json());return s.notes.some(n=>JSON.stringify(n.content).includes('演示自动保存验证'));});report.checks.push('Note autosave persisted');
+ await editor.fill('演示自动保存验证');await page.waitForFunction(async()=>{const s=await fetch('/api/state').then(r=>r.json());return s.notes.some(n=>JSON.stringify(n.content).includes('演示自动保存验证'));});
+ // Wait for the editor's save response, then unmount it before replacing demo data.
+ await page.locator('.notes-heading [role="status"]').filter({hasText:/^已保存$/}).waitFor();report.checks.push('Note autosave persisted');
+ await page.getByRole('button',{name:'排期任务表',exact:true}).click();await editor.waitFor({state:'hidden'});
  await mutate('note.save',{projectId:parent,content:rich});await page.reload();await page.getByRole('button',{name:'情况说明',exact:true}).click();await editor.waitFor();await page.getByText('本周迭代情况说明',{exact:true}).waitFor();await shot('05-notes.png');
  await page.getByRole('button',{name:'历史记录',exact:true}).click();await shot('06-history.png');
  const current=await get();await mutate('task.trash',{id:current.tasks.find(t=>t.name==='用户手册操作验证').id});await page.reload();await page.getByRole('button',{name:'记录与备份',exact:true}).click();await page.getByRole('button',{name:'更改数据目录',exact:true}).waitFor({state:'visible'});await page.waitForFunction(()=>!document.querySelector('.data-directory')?.textContent.includes('正在读取'));
@@ -63,3 +66,4 @@ try{
  // Only remove this run's newly created temporary directory.
  await fs.rm(temporary,{recursive:true,force:true});
 }
+
