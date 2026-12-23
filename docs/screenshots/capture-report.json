@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T09:50:49.981Z",
+  "data": "fresh synthetic demo only",
+  "screenshots": [
+    "01-projects.png",
+    "02-tasks.png",
+    "03-task-form.png",
+    "04-gantt.png",
+    "05-notes.png",
+    "06-history.png",
+    "07-backups.png",
+    "08-data-directory.png",
+    "09-themes.png",
+    "10-classic.png",
+    "11-warhammer.png"
+  ],
+  "checks": [
+    "UI task creation persisted",
+    "CSV export initiated",
+    "Gantt keyboard reschedule persisted",
+    "Note autosave persisted",
+    "Theme switch leaves business data unchanged",
+    "Appearance persists across reload",
+    "No browser page errors"
+  ],
+  "result": "passed"
+}
