@@ -1,0 +1,64 @@
+/* Data-only imports can recolor chrome, but cannot select/hide application controls. */
+:root.theme-custom[data-theme] {
+  --accent: var(--theme-accent); --muted: var(--theme-muted); --line: var(--theme-border);
+  --sidebar: var(--theme-sidebar); --soft: var(--theme-background);
+  --p5-red: var(--theme-accent); --p5-ink: var(--theme-text);
+  background: var(--theme-background); color: var(--theme-text);
+}
+:root.theme-custom[data-theme] body { background: var(--theme-background); color: var(--theme-text); }
+:root.theme-custom[data-theme] .sidebar, :root.theme-custom[data-theme] .mobile-nav { background: var(--theme-sidebar); color: var(--theme-sidebar-text); border-color: var(--theme-border); }
+:root.theme-custom[data-theme] .brand, :root.theme-custom[data-theme] .brand svg, :root.theme-custom[data-theme] .mobile-nav strong,
+:root.theme-custom[data-theme] .nav-item, :root.theme-custom[data-theme] .tree-row, :root.theme-custom[data-theme] .tree-section-heading { color: var(--theme-sidebar-text); }
+:root.theme-custom[data-theme] .nav-item:hover, :root.theme-custom[data-theme] .tree-row:hover,
+:root.theme-custom[data-theme] .nav-item.active, :root.theme-custom[data-theme] .tree-row.active { background: var(--theme-surface); color: var(--theme-accent); }
+:root.theme-custom[data-theme] .nav-item::before, :root.theme-custom[data-theme] .tree-row::before { background: none; }
+:root.theme-custom[data-theme] .content, :root.theme-custom[data-theme] .modal, :root.theme-custom[data-theme] .choice-menu,
+:root.theme-custom[data-theme] .gantt-fixed, :root.theme-custom[data-theme] .notes-panel { background: var(--theme-surface); color: var(--theme-text); }
+:root.theme-custom[data-theme] .topline, :root.theme-custom[data-theme] .topline strong, :root.theme-custom[data-theme] .topline .link,
+:root.theme-custom[data-theme] .slash { color: var(--theme-text); }
+:root.theme-custom[data-theme] main > header h1 { color: var(--theme-text); }
+:root.theme-custom[data-theme][data-theme-base="phantom"] main > header h1 { color: var(--theme-surface); }
+:root.theme-custom[data-theme][data-theme-base="phantom"] main > header h1::before { background: var(--theme-text); }
+:root.theme-custom[data-theme] input:not([type=radio]):not([type=checkbox]):not([type=range]), :root.theme-custom[data-theme] textarea,
+:root.theme-custom[data-theme] select, :root.theme-custom[data-theme] .choice-input .choice-control { background: var(--theme-surface); color: var(--theme-text); border-color: var(--theme-border); }
+:root.theme-custom[data-theme] input::placeholder, :root.theme-custom[data-theme] textarea::placeholder { color: var(--theme-muted); }
+:root.theme-custom[data-theme] .choice-toggle, :root.theme-custom[data-theme] .choice-chevron { color: var(--theme-text); }
+:root.theme-custom[data-theme] .choice-menu button { background: var(--theme-surface); color: var(--theme-text); }
+:root.theme-custom[data-theme] .choice-menu button:hover, :root.theme-custom[data-theme] .choice-menu button.is-active,
+:root.theme-custom[data-theme] .choice-menu button[aria-selected=true] { background: var(--theme-accent); color: var(--theme-on-accent); }
+:root.theme-custom[data-theme] .button, :root.theme-custom[data-theme] .theme-trigger { background: var(--theme-surface); color: var(--theme-text); border-color: var(--theme-border); }
+:root.theme-custom[data-theme] .button.primary { background: var(--theme-accent); color: var(--theme-on-accent); border-color: var(--theme-accent); }
+:root.theme-custom[data-theme] .button:hover:not(:disabled), :root.theme-custom[data-theme] .theme-trigger:hover { background: var(--theme-accent); color: var(--theme-on-accent); }
+:root.theme-custom[data-theme] .theme-trigger small { color: inherit; }
+:root.theme-custom[data-theme] .button.danger { color: #b40720; background: #fff4f6; border-color: #b40720; }
+:root.theme-custom[data-theme] .button.primary.danger { background: #b40720; color: #fff; }
+:root.theme-custom[data-theme] .tabs button { color: var(--theme-text); }
+:root.theme-custom[data-theme][data-theme-base="phantom"] .tabs button { color: var(--theme-surface); }
+:root.theme-custom[data-theme][data-theme-base="phantom"] .tabs button::before { background: var(--theme-text); }
+:root.theme-custom[data-theme] .tabs button.active { color: var(--theme-accent); }
+:root.theme-custom[data-theme][data-theme-base="phantom"] .tabs button.active::before { background: var(--theme-surface); }
+:root.theme-custom[data-theme] .table-summary, :root.theme-custom[data-theme] .backup-panel > p,
+:root.theme-custom[data-theme] .task-description h4, :root.theme-custom[data-theme] .theme-feedback { color: var(--theme-muted); }
+:root.theme-custom[data-theme] td, :root.theme-custom[data-theme] .task-description p, :root.theme-custom[data-theme] .project-open { color: var(--theme-text); }
+:root.theme-custom[data-theme] th { background: var(--theme-sidebar); color: var(--theme-sidebar-text); }
+:root.theme-custom[data-theme] tbody tr:hover, :root.theme-custom[data-theme] tbody tr.selected, :root.theme-custom[data-theme] .project-child-row { background: var(--theme-surface); }
+:root.theme-custom[data-theme] tbody tr.selected > td:first-child { box-shadow: inset 4px 0 var(--theme-accent); }
+:root.theme-custom[data-theme] .panel h3, :root.theme-custom[data-theme] .notes-heading h3 { color: var(--theme-text); }
+:root.theme-custom[data-theme] .gantt-header, :root.theme-custom[data-theme] .gantt-header .gantt-fixed,
+:root.theme-custom[data-theme] .day-head.weekend { background: var(--theme-sidebar); color: var(--theme-sidebar-text); }
+:root.theme-custom[data-theme] .day-head small { color: var(--theme-sidebar-text); }
+:root.theme-custom[data-theme] .day-head.current-date { background: var(--theme-accent); color: var(--theme-on-accent); }
+:root.theme-custom[data-theme] .day-head.current-date small { color: var(--theme-on-accent); }
+:root.theme-custom[data-theme] .gantt-row.selected .gantt-fixed, :root.theme-custom[data-theme] .gantt-row.selected .timeline-row { background-color: var(--theme-surface); }
+:root.theme-custom[data-theme] .gantt-frame .toolbar, :root.theme-custom[data-theme] .editor-toolbar { background: var(--theme-surface); }
+:root.theme-custom[data-theme] .editor-toolbar label { color: var(--theme-muted); }
+:root.theme-custom[data-theme] .editor-toolbar button, :root.theme-custom[data-theme] .table-tools button { background: var(--theme-surface); color: var(--theme-text); }
+:root.theme-custom[data-theme] .theme-card, :root.theme-custom[data-theme] .theme-option { background: var(--theme-surface); color: var(--theme-text); }
+:root.theme-custom[data-theme] .theme-option:hover { box-shadow: inset 0 0 0 1px var(--theme-accent); }
+:root.theme-custom[data-theme] .theme-description { color: var(--theme-muted); }
+:root.theme-custom[data-theme] .theme-current { color: var(--theme-accent); }
+:root.theme-custom[data-theme] .theme-extension h3 { color: var(--theme-text); }
+/* A document is user content, not a themed panel. Keep its existing color rendering. */
+:root.theme-custom[data-theme] .note-content .tiptap { color: #243247; background: #fff; }
+:root.theme-custom[data-theme] .note-content .tiptap td { color: inherit; background: #fff; }
+:root.theme-custom[data-theme] .note-content .tiptap th { color: inherit; background: #f2f5f8; }

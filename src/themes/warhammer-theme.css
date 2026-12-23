@@ -1,0 +1,311 @@
+/* Optional Imperial archive skin. No business layout, Gantt geometry or editor
+   content is replaced. Every production rule is scoped to this root class. */
+:root.warhammer {
+  color-scheme: dark; color: #e7dfce; background: #171b20;
+  --accent: #c3a66c; --muted: #b9b3a6; --line: #454740;
+  --sidebar: #13191d; --soft: #2b2925;
+  --wh-gold: #b49a65; --wh-red: #71363c; --wh-panel: #20252b;
+  --wh-paper: #efe6d4; --wh-sidebar: 246px;
+  --wh-title: "STSong", "SimSun", "Songti SC", Georgia, serif;
+  font-synthesis: weight;
+}
+.warhammer body { background: #171b20; color: #e7dfce; }
+.warhammer ::selection { color: #fff4dd; background: #71363c; }
+.warhammer :focus-visible { outline-color: #dfc489; outline-offset: 3px; }
+.warhammer .app-shell { background: radial-gradient(ellipse at 70% 0, #30332d36, transparent 65%), #171b20; }
+.warhammer button { transition: background-color 150ms, border-color 150ms, box-shadow 150ms, color 150ms; }
+.warhammer input:not([type=radio]):not([type=checkbox]):not([type=range]), .warhammer select, .warhammer textarea,
+.warhammer .choice-input .choice-control { background: #151a1e; color: #e7dfce; border: 1px solid #53574f; border-radius: 3px; font-size: 13px; }
+.warhammer input::placeholder, .warhammer textarea::placeholder { color: #9d9f97; }
+.warhammer input:focus, .warhammer select:focus, .warhammer textarea:focus, .warhammer .choice-input .choice-control:focus {
+  border-color: #d0b67e; box-shadow: 0 0 0 2px #b49a6526;
+}
+.warhammer input[type=radio], .warhammer input[type=checkbox], .warhammer input[type=range] { accent-color: #c3a66c; }
+.warhammer .sidebar {
+  width: var(--wh-sidebar); padding: 27px 13px 15px;
+  border: 1px solid #8a744c; border-right: 3px double #8a744c;
+  background: linear-gradient(115deg, #20272a55, transparent 55%), #13191d;
+  box-shadow: inset 0 0 0 5px #13191d, inset 0 0 0 6px #5d533a;
+}
+.warhammer .sidebar::before, .warhammer .content::before, .warhammer main > header::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 9px 9px, #c1a36b 0 2px, #615437 2.5px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 9px) 9px, #c1a36b 0 2px, #615437 2.5px, transparent 3.5px),
+    radial-gradient(circle at 9px calc(100% - 9px), #c1a36b 0 2px, #615437 2.5px, transparent 3.5px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #c1a36b 0 2px, #615437 2.5px, transparent 3.5px);
+}
+.warhammer .sidebar::after { content: ''; position: absolute; bottom: 92px; left: 22px; right: 22px; height: min(27vh, 255px); background: url('./assets/gothic-tracery.svg') center bottom / contain no-repeat; opacity: .28; pointer-events: none; }
+.warhammer .brand { position: relative; padding: 0 11px; margin-bottom: 57px; gap: 10px; font-family: var(--wh-title); font-weight: 700; font-size: 26px; color: #eadac0; letter-spacing: 1px; white-space: nowrap; }
+.warhammer .brand svg { color: #c6aa70; flex-shrink: 0; }
+.warhammer .brand svg rect { fill: currentColor; stroke-width: .5; }
+.warhammer .brand::after { content: ''; position: absolute; height: 34px; width: 114px; left: calc(50% - 57px); top: calc(100% + 10px); background: url('./assets/imperial-seal.png') center / contain no-repeat; opacity: .8; pointer-events: none; }
+.warhammer .nav-item, .warhammer .tree-row { border-radius: 2px; color: #ddd5c5; }
+.warhammer .nav-item { font-size: 14px; padding: 13px 14px; }
+.warhammer .nav-item:hover, .warhammer .tree-row:hover { background: #2a2c28; color: #f4e6cb; }
+.warhammer .nav-item.active, .warhammer .tree-row.active { color: #fff0d6; background: linear-gradient(90deg,#71363c,#492a2d); box-shadow: inset 3px 0 #d0b67e; }
+.warhammer .tree-section-heading { color: #b9b3a6; margin-top: 25px; border-top: 1px solid #514b3b; padding-top: 14px; }
+.warhammer .tree-section-heading button { color: inherit; }
+.warhammer .tree-toggle, .warhammer .tree-add { color: #bfa779; }
+.warhammer .tree-children { border-color: #655a44; }
+.warhammer .sidebar nav[aria-label="项目目录"] { position: relative; z-index: 1; }
+.warhammer .sidebar-bottom { z-index: 1; padding-top: 16px; border-top: 1px solid #655a44; }
+.warhammer main { width: calc(100% - var(--wh-sidebar)); margin-left: var(--wh-sidebar); padding: 16px 20px 22px; }
+.warhammer main > header { position: relative; padding: 14px 22px 20px; border: 1px solid #70603f; margin-bottom: 0; min-height: 123px; }
+.warhammer main > header::after { content: ''; position: absolute; width: 180px; height: 100%; top: 0; right: 5px; background: url('./assets/gothic-tracery.svg') right top / 180px auto no-repeat; opacity: .25; pointer-events: none; }
+.warhammer .topline { position: relative; z-index: 1; color: #b9b3a6; font-size: 12px; }
+.warhammer .topline strong { color: #e7dfce; }
+.warhammer .topline .link { color: #cbb68a; }
+.warhammer .slash { color: #8f8266; padding: 0 9px; }
+.warhammer main > header h1 { position: relative; z-index: 1; margin: 12px 0 0; color: #e9dac0; font-family: var(--wh-title); font-size: 38px; font-weight: 700; letter-spacing: 2px; line-height: 1.35; }
+.warhammer .tabs { gap: 5px; padding: 0 22px; margin: 0; border: 1px solid #70603f; border-top: 0; }
+.warhammer .tabs button { min-width: 122px; padding: 12px 22px 11px; border-radius: 3px 3px 0 0; color: #d4c9b5; font-size: 14px; }
+.warhammer .tabs button:hover { color: #ffeacc; background: #36312a; }
+.warhammer .tabs button.active { color: #f7e4c3; background: linear-gradient(#623035,#43272a); border-bottom-color: #d9ba77; box-shadow: inset 0 1px #9d6e53; }
+.warhammer .content { position: relative; background: linear-gradient(110deg,#ffffff03,transparent 65%), #1b2125; border: 1px solid #8a744c; padding: 22px; margin-top: 12px; border-radius: 2px; box-shadow: inset 0 0 0 4px #171b20, inset 0 0 0 5px #534d3b; }
+.warhammer .toolbar { gap: 12px; margin-bottom: 17px; }
+.warhammer .task-toolbar .search { flex: 1 1 200px; max-width: 310px; }
+.warhammer .search input { height: 40px; }
+.warhammer .search svg { color: #c1b18f; }
+.warhammer .button { min-height: 40px; font-size: 13px; padding: 8px 14px; background: linear-gradient(#242c30,#171d21); color: #e4d6bb; border-color: #a18a5e; border-radius: 3px; box-shadow: inset 0 0 0 2px #151a1e; }
+.warhammer .button:hover:not(:disabled) { background: #37342b; border-color: #ddc08a; color: #fff1d3; box-shadow: inset 0 0 0 2px #1c2225, 0 0 0 1px #b49a6538; }
+.warhammer .button.primary { background: linear-gradient(#753b40,#512a2e); color: #ffedcf; border-color: #c0a06b; }
+.warhammer .button.primary:hover:not(:disabled) { background: #82454b; border-color: #edd09a; }
+.warhammer .button:active:not(:disabled) { box-shadow: inset 0 2px 5px #0009; }
+.warhammer .button.danger { background: #352227; color: #ffb8aa; border-color: #a76158; }
+.warhammer .button.primary.danger { background: #822d34; color: #ffebe4; border-color: #d47a70; }
+.warhammer .button.danger:hover:not(:disabled) { background: #632e34; color: #ffddd1; }
+.warhammer .icon-button { color: #d1bc92; border-radius: 2px; }
+.warhammer .icon-button:hover { background: #383329; color: #fce5b2; }
+.warhammer .icon-button.danger:hover { background: #4a242b; color: #ffb2a4; }
+.warhammer .link { color: #d0b67e; }
+.warhammer .choice-toggle, .warhammer .choice-chevron { color: #cfbd99; }
+.warhammer .choice-toggle:hover { background: #36332b; }
+.warhammer .choice-menu { background: #1c2328; border: 1px solid #af9666; border-radius: 3px; box-shadow: 0 10px 24px #0008, inset 0 0 0 2px #11161a; animation: wh-unseal 150ms ease-out; }
+.warhammer .choice-menu button { background: transparent; color: #e3d9c5; border-radius: 2px; }
+.warhammer .choice-menu button:hover, .warhammer .choice-menu button.is-active, .warhammer .choice-menu button[aria-selected=true] { background: #63353b; color: #ffedcf; box-shadow: inset 2px 0 #c8aa72; }
+.warhammer .choice-input.is-disabled .choice-control { background: #292e31; color: #b5b5ac; }
+.warhammer .table-summary { color: #b9b3a6; }
+.warhammer .table-wrap { border-color: #53574f; border-radius: 4px; background: #191f23; }
+.warhammer table { font-variant-numeric: tabular-nums; }
+.warhammer th { background: #262d31; color: #e7dbc4; border-color: #4d5149; font-weight: 500; }
+.warhammer td { border-color: #3c433f; }
+.warhammer tbody tr:hover { background: #2b302d; }
+.warhammer tbody tr.selected { background: #422e31; }
+.warhammer tbody tr.selected > td:first-child { box-shadow: inset 3px 0 #c5a76d; }
+.warhammer .task-table { font-size: 13px; }
+.warhammer .task-table td { padding-top: 15px; padding-bottom: 15px; }
+.warhammer .task-table .status { font-size: 12px; }
+.warhammer .status { padding: 3px 7px; border-radius: 3px; gap: 5px; }
+.warhammer .s0 { background: #353e43; color: #d6dce0; }
+.warhammer .s1 { background: #233e51; color: #a9d9f3; }
+.warhammer .s2 { background: #224536; color: #a4e0ba; }
+.warhammer .s3 { background: #524121; color: #f5d58c; }
+.warhammer .s4 { background: #5a2e33; color: #ffb6b1; }
+.warhammer .progress { color: #ded4c1; font-size: 12px; }
+.warhammer .track { background: #2a3135; border: 1px solid #555a55; border-radius: 3px; height: 9px; }
+.warhammer .track i { background: #af715f; border-radius: 2px; }
+.warhammer tr:has(.s2) .track i { background: #75b790; }
+.warhammer .table-end { margin: 14px 0 18px; }
+.warhammer .panel { border: 1px solid #756444; border-radius: 2px; background: #191f23; padding: 22px; }
+.warhammer .panel h3, .warhammer .notes-heading h3 { color: #e8d8b9; font-family: var(--wh-title); font-size: 21px; letter-spacing: .5px; }
+.warhammer .detail { margin-top: 22px; margin-bottom: 0; box-shadow: inset 0 0 0 3px #191f23, inset 0 0 0 4px #514a37; }
+.warhammer .detail h3 { border-bottom-color: #746143; padding-bottom: 13px; padding-right: 70px; background: url('./assets/imperial-seal.png') right top / 72px auto no-repeat; }
+.warhammer .task-description h4 { color: #c6b086; }
+.warhammer .task-description p { color: #d6d0c3; }
+.warhammer .project-open { color: #e2cfaa; }
+.warhammer .project-child-row { background: #202629; }
+.warhammer .project-child-count { color: #d6bd8c; background: #34332b; border-radius: 2px; }
+.warhammer .project-directory-name.is-child::before { border-color: #726348; }
+.warhammer .empty { color: #b9b3a6; }
+.warhammer .empty svg { color: #b49a65; }
+.warhammer .hint { background: #393323; color: #efddb7; border-color: #8a744c; }
+/* Retain fixed-column widths, pointer targets, sticky headers and stacking. */
+.warhammer .gantt-frame { border: 1px solid #676049; border-radius: 3px; }
+.warhammer .gantt-frame .toolbar { background: #20272a; padding: 14px; }
+.warhammer .gantt-scroll { scrollbar-color: #757064 #20272a; }
+.warhammer .gantt-header, .warhammer .gantt-header .gantt-fixed { background: #272e31; color: #e2d3b5; border-color: #545347; }
+.warhammer .day-head { border-color: #484b43; }
+.warhammer .day-head small { color: #b9b3a6; }
+.warhammer .day-head.weekend { background: #30312d; }
+.warhammer .day-head.current-date, .warhammer .day-head.weekend.current-date { background: #5a482e; color: #ffe5af; box-shadow: inset 0 -2px #d3b174; }
+.warhammer .day-head.current-date small { color: #efcf94; }
+.warhammer .gantt-fixed { background: #1b2226; border-color: #484b43; }
+.warhammer .timeline-row { background-color: #1b2226; background-image: linear-gradient(to right,transparent calc(100% - 1px),#353f3e calc(100% - 1px)); }
+.warhammer .gantt-row { border-color: #394340; }
+.warhammer .weekend-band { background: #82775d12; }
+.warhammer .gantt-row.selected .gantt-fixed { background: #3c2c2e; box-shadow: inset 3px 0 #c1a36b; }
+.warhammer .gantt-row.selected .timeline-row { background-color: #282a29; }
+.warhammer .gantt-bar { background: #244f60; color: #f7eee0; border-radius: 2px; box-shadow: inset 0 0 0 1px #6da5b3; }
+.warhammer .bar-fill { background: #3d7c8d; border-radius: 2px; }
+.warhammer .gantt-bar.status-未开始 { background: #404d54; }
+.warhammer .status-未开始 .bar-fill { background: #79858c; }
+.warhammer .gantt-bar.status-已完成 { background: #2e5a41; }
+.warhammer .status-已完成 .bar-fill { background: #497e5c; }
+.warhammer .gantt-bar.status-阻塞 { background: #6d5229; }
+.warhammer .status-阻塞 .bar-fill { background: #987437; }
+.warhammer .gantt-bar.status-延期 { background: #713940; }
+.warhammer .status-延期 .bar-fill { background: #a1525a; }
+.warhammer .gantt-bar.chosen { box-shadow: inset 0 0 0 1.5px #e1c58a; }
+.warhammer .gantt-bar .handle { background: #e9dab8; border-color: #615135; border-radius: 1px; }
+.warhammer .bar-tooltip { background: #11171a; color: #f0dfbb; border: 1px solid #9a8253; }
+.warhammer .segmented { border-color: #a18a5e; border-radius: 3px; }
+.warhammer .segmented button { background: #1b2226; border-color: #a18a5e; color: #d9c6a2; }
+.warhammer .segmented button:hover { background: #393329; }
+.warhammer .segmented button.active { background: #71363c; color: #fff0d0; }
+.warhammer .legend { color: #b9b3a6; }
+.warhammer .legend .gray { background: #79858c; }
+.warhammer .legend .teal { background: #3d7c8d; }
+.warhammer .legend .green { background: #497e5c; }
+.warhammer .legend .amber { background: #987437; }
+.warhammer .legend .delayed { background: #a1525a; }
+/* Native dialog itself must remain untransformed for the desktop exit button. */
+.warhammer .modal { background: linear-gradient(120deg,#2a303233,transparent 70%),#1b2226; color: #e7dfce; border: 1px solid #b49a65; border-radius: 3px; box-shadow: 0 22px 70px #000a,inset 0 0 0 4px #181e22,inset 0 0 0 5px #5b523c; animation: wh-fade 160ms ease-out; }
+.warhammer .modal::backdrop { background: #060a0dbd; backdrop-filter: blur(2px); animation: wh-fade 140ms ease-out; }
+.warhammer .modal-head { padding-bottom: 14px; border-bottom: 1px solid #8a744c; }
+.warhammer .modal-head h2 { color: #ead8b4; font-family: var(--wh-title); font-size: 25px; letter-spacing: 1px; }
+.warhammer .modal-head-actions > .icon-button, .warhammer .modal-head > .icon-button { border: 1px solid #9a8253; padding: 4px; color: #e1cca1; }
+.warhammer .modal > p { color: #d2c6af; }
+.warhammer .modal footer { border-color: #5f563f; }
+.warhammer .task-modal { overflow-y: auto; max-height: calc(100dvh - 72px); }
+.warhammer .progress-input > span { color: #b9b3a6; }
+.warhammer .inline-error, .warhammer .error-banner { background: #49282e; color: #ffd0bd; border: 1px solid #a46760; border-radius: 3px; }
+.warhammer .toast { background: #222b27; color: #f0dfba; border: 1px solid #b49a65; box-shadow: 0 8px 24px #0008; border-radius: 2px; }
+.warhammer .backup-panel > p, .warhammer .directory-current, .warhammer .legacy-records summary { color: #b9b3a6; }
+.warhammer .restore-preview, .warhammer .backup-export-result { color: #ead8b1!important; background: #30372d; border-color: #a48c5e; border-radius: 2px; }
+/* Ivory is a paper surface only: inline document colors and palette swatches
+   retain their actual values. The saved document is never restyled in data. */
+.warhammer .notes-panel { background: #1b2226; border: 1px solid #756444; border-radius: 2px; }
+.warhammer .notes-heading { padding: 17px 19px; }
+.warhammer .editor-toolbar, .warhammer .table-tools { background: #252d31; border-color: #655a45; }
+.warhammer .editor-toolbar button, .warhammer .table-tools button { background: #1b2327; color: #e4d6bb; border: 1px solid #5e6256; border-radius: 2px; }
+.warhammer .editor-toolbar button:hover, .warhammer .table-tools button:hover { background: #3b382d; border-color: #c3a66c; }
+.warhammer .editor-toolbar button.active, .warhammer .font-color-trigger[aria-expanded=true] { background: #65363b; border-color: #c3a66c; color: #ffedcf; }
+.warhammer .editor-toolbar label, .warhammer .table-tools > span { color: #d0c4ab; }
+.warhammer .editor-divider { background: #756b55; }
+.warhammer .note-frame { position: relative; margin: 18px 18px 22px; --wh-frame-width: 16px; --wh-copper-finish: saturate(.5) brightness(1.15) contrast(.83); }
+.warhammer .note-frame-ornaments { display: block; position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.warhammer .note-frame-ornaments::before { content: ''; position: absolute; inset: 0; border: var(--wh-frame-width) solid #cbb193; border-image: url('./assets/copper-frame.png') 8% / var(--wh-frame-width) / 0 stretch; filter: var(--wh-copper-finish); pointer-events: none; }
+.warhammer .note-frame-ornaments i { position: absolute; display: block; pointer-events: none; background-repeat: no-repeat; background-size: contain; background-position: center; filter: var(--wh-copper-finish) drop-shadow(0 1px 1px #49362266); }
+.warhammer .frame-corner { width: 80px; height: 80px; background-image: url('./assets/copper-leaf-corner.png'); }
+.warhammer .frame-nw { top: -9px; left: -9px; }
+.warhammer .frame-ne { top: -9px; right: -9px; transform: rotate(90deg); }
+.warhammer .frame-se { bottom: -9px; right: -9px; transform: rotate(180deg); }
+.warhammer .frame-sw { bottom: -9px; left: -9px; transform: rotate(270deg); }
+.warhammer .frame-crest { width: 100px; height: 34px; background-image: url('./assets/copper-leaf-crest.png'); }
+.warhammer .frame-top { top: -8px; left: 50%; transform: translateX(-50%); }
+.warhammer .frame-bottom { bottom: -8px; left: 50%; transform: translateX(-50%) rotate(180deg); }
+.warhammer .frame-right { right: 8px; top: 50%; transform: translate(50%,-50%) rotate(90deg); }
+.warhammer .frame-left { left: 8px; top: 50%; transform: translate(-50%,-50%) rotate(270deg); }
+.warhammer .note-content {
+  background: var(--wh-paper); color-scheme: light;
+  border: 16px solid #cbb193;
+  box-shadow: 0 2px 6px #0005;
+}
+.warhammer .note-content .tiptap { background: var(--wh-paper); color: #243247; padding: 27px 29px; min-height: 400px; box-shadow: inset 0 2px 5px #40271c40; }
+.warhammer .note-content .tiptap:focus { box-shadow: inset 0 0 0 1px #9b8459, inset 0 2px 5px #40271c40; }
+.warhammer .note-content .tiptap td { background: var(--wh-paper); color: inherit; }
+.warhammer .note-content .tiptap th { background: #e3d7bd; color: inherit; }
+.warhammer .note-content .tiptap td, .warhammer .note-content .tiptap th { border-color: #b6a78d; }
+.warhammer .note-content .tiptap tr:hover, .warhammer .note-content .tiptap tr.selected { background: transparent; }
+.warhammer .note-content .tiptap tr.selected > td:first-child { box-shadow: none; }
+.warhammer .note-content .tiptap pre { background: #e3d7bd; }
+.warhammer .note-content .tiptap blockquote { border-color: #a3906b; }
+.warhammer .note-content .tiptap ::selection { color: #19232a; background: #c8b287aa; }
+.warhammer .note-content .tiptap .column-resize-handle { background: #987c46; }
+.warhammer .font-color-palette { background: #efe6d4; color: #302a22; border: 1px solid #a38b5e; border-radius: 3px; box-shadow: 0 8px 26px #0008; color-scheme: light; }
+.warhammer .palette-heading { background: #e3d7bd; color: #4c3d29; }
+.warhammer .palette-auto, .warhammer .palette-eyedropper { color: #3a3024; }
+.warhammer .palette-auto:hover, .warhammer .palette-eyedropper:hover { background: #ded0b4; }
+.warhammer .palette-selected-mark { color: #71363c; }
+.warhammer .palette-divider { background: #b6a78d; }
+.warhammer .palette-swatch { border-color: #b6a78d; }
+.warhammer .palette-swatch:hover, .warhammer .palette-swatch[aria-pressed=true], .warhammer .font-color-palette button:focus-visible { outline-color: #71363c; }
+.warhammer .loading { background: #171b20; color: #b9b3a6; }
+.warhammer .loading h2 { color: #e7dfce; font-family: var(--wh-title); }
+.warhammer .loading svg { color: #b49a65; }
+.warhammer .desktop-titlebar { background: #13191d; border-bottom: 1px solid #8a744c; }
+.warhammer .desktop-close { color: #e7d4b0; border-radius: 2px; }
+.warhammer .desktop-close:hover { background: #71363c; color: #ffead0; }
+.warhammer .desktop-dialog-close { background: #30262a; border: 1px solid #b49a65; }
+.warhammer .desktop-close:focus-visible { outline-color: #dfc489; }
+/* Theme chooser inherits the active skin; thumbnails keep their own palettes. */
+:root.warhammer .theme-trigger { background: #171d21; color: #e5d3af; border-color: #b49a65; border-radius: 3px; box-shadow: inset 0 0 0 2px #2a2c27; }
+:root.warhammer .theme-trigger small { color: #c5b38e; border-color: #726448; }
+:root.warhammer .theme-trigger:hover { background: #393329; color: #fff0ce; }
+.warhammer .theme-card { background: #171d21; border-color: #575746; border-radius: 3px; }
+.warhammer .theme-card.is-selected { border-color: #d5b77b; box-shadow: 0 0 0 1px #d5b77b33; }
+.warhammer .theme-option { color: #e7dfce; }
+.warhammer .theme-option:hover { background: #2a2c26; }
+.warhammer .theme-description { color: #b9b3a6; }
+.warhammer .theme-current { color: #e9c888; }
+.warhammer .theme-remove { background: #39272a; color: #f0bdb0; border-color: #926156; }
+.warhammer .theme-extension h3 { font-family: var(--wh-title); color: #e4d3af; }
+.theme-preview.is-warhammer { border: 1px solid #b49a65; border-radius: 0; }
+.is-warhammer .preview-sidebar { border-right: 1px solid #6f6347; }
+.is-warhammer .preview-page { border: 1px solid #6f6347; box-shadow: inset 0 0 0 2px #151a1e; }
+.is-warhammer .preview-heading { background: #dfca9e; }
+@media(min-width:761px) {
+  :root .theme-dialog:has(.theme-card:nth-child(3)) { width: min(890px,calc(100vw - 36px)); }
+  .theme-grid:has(.theme-card:nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@keyframes wh-fade { from { opacity: .25; } to { opacity: 1; } }
+@keyframes wh-unseal { from { opacity: .25; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+@media(min-width:1600px) {
+  :root.warhammer { --wh-sidebar: 270px; }
+  .warhammer main { padding: 16px 22px 22px; }
+  .warhammer main > header h1 { font-size: 42px; }
+  .warhammer .brand { font-size: 28px; }
+  .warhammer .task-table { font-size: 14px; }
+  .warhammer .task-table td { padding-top: 17px; padding-bottom: 17px; }
+}
+@media(max-width:1200px) and (min-width:761px) {
+  :root.warhammer { --wh-sidebar: 214px; }
+  .warhammer .brand { font-size: 21px; padding: 0 5px; }
+  .warhammer .brand svg { width: 24px; }
+  .warhammer main { padding: 14px; }
+  .warhammer .content { padding: 18px; }
+  .warhammer .tabs button { min-width: 0; padding: 12px 17px; }
+  .warhammer .toolbar > .choice-input { width: 124px; }
+}
+@media(max-width:760px) {
+  .warhammer .sidebar { display: none; }
+  .warhammer .mobile-nav { background: #13191d; border-bottom-color: #8a744c; }
+  .warhammer .mobile-nav strong { color: #e4d3af; font-family: var(--wh-title); font-size: 19px; }
+  .warhammer main { width: 100%; margin: 0; padding: 12px 10px 20px; }
+  .warhammer main > header { padding: 14px 13px; min-height: 0; }
+  .warhammer main > header h1 { font-size: 30px; margin-top: 14px; }
+  .warhammer .topline { font-size: 11px; }
+  .warhammer .slash { padding: 0 5px; }
+  .warhammer .tabs { gap: 0; padding: 0 5px; }
+  .warhammer .tabs button { flex: 1; min-width: 0; padding: 12px 5px 10px; font-size: 12px; }
+  .warhammer .content { padding: 15px 11px; }
+  .warhammer .toolbar { gap: 10px; }
+  .warhammer .task-toolbar .search { flex-basis: 180px; max-width: none; }
+  .warhammer .toolbar > .choice-input { width: auto; flex: 1 1 120px; }
+  .warhammer .panel { padding: 16px 12px; }
+  .warhammer .panel h3, .warhammer .notes-heading h3 { font-size: 18px; }
+  .warhammer .detail h3 { padding-right: 0; background: none; }
+  .warhammer .modal { padding: 18px; }
+  .warhammer .modal-head h2 { font-size: 22px; }
+  .warhammer .task-modal .form-grid.three { grid-template-columns: 1fr 1fr; }
+  .warhammer .task-modal .form-grid.three > label:last-child { grid-column: span 2; }
+  .warhammer .notes-heading { padding: 15px 12px; gap: 8px; flex-wrap: wrap; }
+  .warhammer .notes-heading .button { font-size: 12px; padding: 5px 9px; min-height: 35px; }
+  .warhammer .note-content { border-width: 10px; }
+  .warhammer .note-frame { margin: 12px 9px 16px; --wh-frame-width: 10px; }
+  .warhammer .frame-corner { width: 52px; height: 52px; }
+  .warhammer .frame-nw { top: -6px; left: -6px; }
+  .warhammer .frame-ne { top: -6px; right: -6px; }
+  .warhammer .frame-se { bottom: -6px; right: -6px; }
+  .warhammer .frame-sw { bottom: -6px; left: -6px; }
+  .warhammer .frame-crest { width: 70px; height: 24px; }
+  .warhammer .frame-top { top: -7px; }
+  .warhammer .frame-bottom { bottom: -7px; }
+  .warhammer .frame-left { left: 5px; }
+  .warhammer .frame-right { right: 5px; }
+  .warhammer .note-content .tiptap { padding: 20px 15px; }
+  .warhammer .editor-toolbar { padding: 9px; gap: 6px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .warhammer *, .warhammer *::before, .warhammer *::after, .warhammer dialog::backdrop { animation: none!important; transition: none!important; scroll-behavior: auto!important; }
+}

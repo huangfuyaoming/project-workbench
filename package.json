@@ -1,0 +1,38 @@
+{
+  "name": "local-project-workbench",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "open": "node launch.mjs",
+    "backup:source": "node scripts/backup-source.mjs",
+    "verify:source": "node scripts/verify-source.mjs",
+    "check:theme": "node skills/workbench-theme-designer/scripts/validate-template.mjs",
+    "screenshots:install": "playwright install chromium",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "manual": "node scripts/build-manual.mjs",
+    "validate:publication": "node scripts/validate-publication.mjs"
+  },
+  "dependencies": {
+    "@tiptap/extension-table": "^3.0.0",
+    "@tiptap/extension-text-style": "^3.0.0",
+    "@tiptap/pm": "^3.0.0",
+    "@tiptap/react": "^3.0.0",
+    "@tiptap/starter-kit": "^3.0.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "marked": "17.0.5",
+    "playwright": "1.62.1",
+    "vite": "7.3.6"
+  },
+  "packageManager": "pnpm@11.19.0",
+  "engines": {
+    "node": ">=24 <25"
+  }
+}

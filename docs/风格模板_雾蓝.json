@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "custom-mist-blue",
+  "name": "雾蓝",
+  "description": "柔和的蓝灰背景与深蓝色控件。",
+  "base": "classic",
+  "motion": "gentle",
+  "colors": {
+    "accent": "#285e88",
+    "background": "#edf2f7",
+    "surface": "#ffffff",
+    "text": "#223247",
+    "muted": "#56667a",
+    "border": "#cbd5e1",
+    "sidebar": "#e3ebf3",
+    "sidebarText": "#294057"
+  }
+}

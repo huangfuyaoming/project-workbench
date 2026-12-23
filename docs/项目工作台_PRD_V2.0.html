@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="项目工作台 V2.0 产品需求文档：功能范围、业务规则、数据管理、桌面交付和验收标准。">
+<title>项目工作台 · PRD V2.0</title>
+<style>
+:root{color-scheme:light;--ink:#243247;--muted:#677487;--line:#dce4eb;--accent:#087e83;--paper:#fff;--ground:#f3f6f8}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+.topbar{padding:24px 36px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);background:white}.brand{font-size:18px;font-weight:700;letter-spacing:.03em}.brand small{display:block;font-size:12px;font-weight:400;letter-spacing:.08em;color:var(--muted)}.tools{display:flex;align-items:center;gap:16px}.version{color:var(--accent);font-size:13px;font-weight:700}button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;padding:9px 15px;font:inherit;font-size:13px;cursor:pointer}button:hover{border-color:var(--accent);color:var(--accent)}button:focus-visible,a:focus-visible{outline:3px solid #70c3c5;outline-offset:3px}
+.layout{display:grid;grid-template-columns:240px minmax(0,1040px);gap:32px;max-width:1390px;padding:36px 28px 70px;margin:auto}.sidebar{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;padding:6px 10px 16px 0}.sidebar h2{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 12px}.sidebar a{display:block;color:#58667a;text-decoration:none;font-size:13px;line-height:1.6;padding:7px 10px;border-radius:5px}.sidebar a:hover{color:var(--accent);background:#e5eeef}.sidebar p{font-size:12px;color:var(--muted);padding:15px 10px 0;border-top:1px solid var(--line);margin-top:20px}
+main{min-width:0;background:var(--paper);padding:40px 44px 48px;border:1px solid var(--line);border-radius:8px;box-shadow:0 3px 18px #213b4c04}h1,h2,h3{color:#142235;line-height:1.45;break-after:avoid}h1{font-size:30px;margin:0 0 26px;letter-spacing:.015em}main h2{font-size:23px;margin:44px 0 20px;padding-top:5px}main h3{font-size:18px;margin:28px 0 14px}p{margin:15px 0}strong{font-weight:650;color:#1c3347}ul,ol{padding-left:1.55em;margin:15px 0}li{padding-left:.2em;margin:7px 0}li>p{margin:8px 0}code{font:13px/1.7 Consolas,"Microsoft YaHei",monospace;background:#eef3f6;border-radius:3px;padding:2px 4px;overflow-wrap:anywhere}pre{border:1px solid var(--line);border-radius:6px;background:#f8fafb;padding:20px;overflow-x:auto;font-size:14px;line-height:1.85}pre code{background:none;padding:0;font-size:14px;white-space:pre}
+.table-wrap{margin:18px 0 24px;overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.8;table-layout:auto}th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#f1f5f7;color:#263c50;font-weight:650}td:first-child{min-width:82px}main>.table-wrap:first-of-type td:first-child{width:140px;color:#516275}main>.table-wrap:first-of-type td{background:#fcfdfd}.doc-end{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px}
+@media(max-width:1100px){.layout{grid-template-columns:210px minmax(0,1fr);gap:20px;padding:24px 18px}main{padding:30px 28px}h1{font-size:27px}}
+@media(max-width:800px){.topbar{padding:18px 20px}.sidebar{position:static;max-height:none;display:none}.layout{display:block;padding:16px 10px 30px}main{padding:25px 18px;border-radius:6px}body{font-size:15px}h1{font-size:25px}main h2{font-size:21px}main h3{font-size:17px}table{font-size:13px}th,td{padding:9px}.version{display:none}.doc-end{display:block}}
+@media print{@page{size:A4 portrait;margin:16mm 14mm 17mm}html{scroll-behavior:auto}body{background:white;color:#111;font-size:10.5pt;line-height:1.65}.topbar,.sidebar{display:none}.layout{display:block;margin:0;padding:0;max-width:none}main{padding:0;border:0;box-shadow:none;border-radius:0}h1{font-size:22pt;margin:0 0 6mm}main h2{font-size:16pt;margin:9mm 0 4mm;padding:0}main h3{font-size:12pt;margin:6mm 0 3mm}p,ul,ol{margin:3mm 0}li{margin:1.5mm 0}table{font-size:9pt;line-height:1.55}.table-wrap{overflow:visible;margin:3mm 0 5mm}th,td{padding:2mm 2.3mm;min-width:0!important}th{background:#f0f0f0!important;color:#111}td:first-child{min-width:0}thead{display:table-header-group}tr{break-inside:avoid}pre{white-space:pre-wrap;overflow:visible;padding:4mm;font-size:10pt;break-inside:avoid}pre code{font-size:10pt}code{font-size:9pt;background:none;padding:0}a{color:inherit;text-decoration:none}strong{color:#111}.doc-end{font-size:9pt;margin-top:7mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand">项目工作台<small>PRODUCT REQUIREMENTS DOCUMENT</small></div><div class="tools"><span class="version">V2.0 · 2026.09.16</span><button type="button" onclick="window.print()">打印 / 保存为 PDF</button></div></header>
+<div class="layout"><nav class="sidebar" aria-label="文档目录"><h2>文档目录</h2><a href="#heading-2">1. 产品背景与目标</a>
+<a href="#heading-6">2. 范围与已确定的产品决策</a>
+<a href="#heading-10">3. 信息架构与使用流程</a>
+<a href="#heading-13">4. 项目与子项目管理</a>
+<a href="#heading-17">5. 排期任务表</a>
+<a href="#heading-22">6. 甘特图</a>
+<a href="#heading-23">7. 情况说明与每日推进</a>
+<a href="#heading-27">8. 历史记录</a>
+<a href="#heading-28">9. 本地保存与数据目录</a>
+<a href="#heading-32">10. 手动备份、恢复与删除边界</a>
+<a href="#heading-35">11. 桌面窗口与交互要求</a>
+<a href="#heading-38">12. 异常处理与非功能要求</a>
+<a href="#heading-41">13. 安装、分发与版本更新</a>
+<a href="#heading-45">14. 验收清单</a>
+<a href="#heading-46">15. 需求追溯与维护约定</a><p>需求基线整理稿<br>对应桌面软件 2.0.0<br>个人 · 单机 · 离线</p></nav><main>
+<h1 id="heading-1">项目工作台产品需求文档（PRD）</h1>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文档信息</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品名称</td>
+<td>项目工作台</td>
+</tr>
+<tr>
+<td>文档版本</td>
+<td>V2.0</td>
+</tr>
+<tr>
+<td>对应桌面软件版本</td>
+<td>2.0.0</td>
+</tr>
+<tr>
+<td>整理日期</td>
+<td>2026 年 9 月 16 日</td>
+</tr>
+<tr>
+<td>文档状态</td>
+<td>需求基线整理稿，供产品确认、后续开发与验收使用</td>
+</tr>
+<tr>
+<td>目标用户</td>
+<td>在一台 Windows 电脑上离线使用的个人用户</td>
+</tr>
+<tr>
+<td>产品形态</td>
+<td>Windows 桌面安装版；保留既有本地网页版</td>
+</tr>
+</tbody></table></div>
+<p>本文根据前期 Excel 参考、网页试用反馈、截图修改意见及 2.0 版本功能整理。需求存在前后调整时，以用户最近确认的要求为准。下文的验收标准用于后续检查，不代表本文件编写期间重新完成了全部测试。</p>
+<h2 id="heading-2">1. 产品背景与目标</h2>
+<h3 id="heading-3">1.1 背景</h3>
+<p>用户原先通过 Excel 的多个 Sheet 管理项目补项、任务排期与每日推进情况。随着项目和任务数量增加，需要在同一工具中管理父子项目、调整时间和工期、跟踪进展，并保存工作记录。</p>
+<p>产品先以本地网页版试用和调整，随后封装为可分发的 Windows 安装包。桌面版延续网页版的业务流程，以独立程序窗口运行，适合个人离线使用。</p>
+<h3 id="heading-4">1.2 产品目标</h3>
+<ol>
+<li><strong>集中管理多个项目。</strong> 支持项目和子项目两级目录，各自拥有独立的任务、甘特图、情况说明和历史记录。</li>
+<li><strong>让排期可视化、可调整。</strong> 支持直接修改日期、工期，以及拖动甘特条调整任务周期；允许多项任务在相同时间并行。</li>
+<li><strong>形成日常推进闭环。</strong> 用户更新任务状态与进度，并在情况说明中记录当天完成内容、问题和下一步计划。</li>
+<li><strong>可靠保存本地记录。</strong> 正常保存后关闭并重新打开，工作内容仍然存在；日常数据目录可由用户选择。</li>
+<li><strong>方便安装、分发和升级。</strong> 接收安装包的人无需配置开发环境即可离线使用；新用户从空白工作区开始，已有用户升级保留数据。</li>
+</ol>
+<h3 id="heading-5">1.3 目标场景</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>用户需求</th>
+<th>产品支持方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>多项目同时推进</td>
+<td>区分不同项目的排期与进展</td>
+<td>两级项目目录、独立工作区</td>
+</tr>
+<tr>
+<td>计划发生变化</td>
+<td>移动任务日期、延长或缩短周期</td>
+<td>排期表与可编辑甘特图双入口</td>
+</tr>
+<tr>
+<td>每日更新工作</td>
+<td>记录完成情况、阻塞和后续安排</td>
+<td>任务状态与进度更新、情况说明文字或表格</td>
+</tr>
+<tr>
+<td>阶段结束</td>
+<td>收起项目但保留资料</td>
+<td>归档和恢复</td>
+</tr>
+<tr>
+<td>清理无用项目</td>
+<td>删除整个项目及所属记录</td>
+<td>带范围提示的永久删除</td>
+</tr>
+<tr>
+<td>更换保存位置</td>
+<td>将日常数据从原目录迁到其他磁盘</td>
+<td>数据目录选择、迁移与后续持续保存</td>
+</tr>
+<tr>
+<td>换电脑或恢复资料</td>
+<td>携带完整工作内容</td>
+<td>手动导出、恢复完整备份</td>
+</tr>
+</tbody></table></div>
+<h2 id="heading-6">2. 范围与已确定的产品决策</h2>
+<h3 id="heading-7">2.1 2.0 需求范围</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>本版范围</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>项目管理</td>
+<td>两级目录、新建、编辑、改名、归档、恢复、永久删除</td>
+</tr>
+<tr>
+<td>排期任务表</td>
+<td>任务字段维护、日期与工期联动、状态与进度联动、筛选、CSV 导出、任务回收与恢复</td>
+</tr>
+<tr>
+<td>甘特图</td>
+<td>日／周／月尺度、视图日期调整、拖动与拉伸、准确日期输入、状态修改</td>
+</tr>
+<tr>
+<td>情况说明</td>
+<td>当前富文本说明、加粗、文字颜色、取色器、表格、自动保存与手动保存</td>
+</tr>
+<tr>
+<td>历史记录</td>
+<td>项目与任务操作记录、变更详情、筛选、兼容查看旧版推进记录</td>
+</tr>
+<tr>
+<td>本机数据</td>
+<td>持久保存、显示实际数据目录、选择并迁移目录</td>
+</tr>
+<tr>
+<td>手动备份</td>
+<td>选择保存位置、完整 JSON 导出、校验与覆盖恢复</td>
+</tr>
+<tr>
+<td>桌面交付</td>
+<td>Windows 安装包、自定义关闭按钮、默认居中和 16∶9、空白首次使用、保留升级数据</td>
+</tr>
+</tbody></table></div>
+<h3 id="heading-8">2.2 需要统一理解的决策</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>事项</th>
+<th>最终口径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每日任务推进表</td>
+<td>当前通过“情况说明”记录，可由用户插入表格逐日追加；旧版独立推进表不再作为新增入口</td>
+</tr>
+<tr>
+<td>情况说明备份</td>
+<td>移除说明历史版本，只保留当前内容；手动完整备份仍包含当前说明</td>
+</tr>
+<tr>
+<td>自动保存与自动备份</td>
+<td>正常保存和说明自动保存保留；不生成自动备份，也不在恢复或升级前自动生成备份</td>
+</tr>
+<tr>
+<td>保存路径选择</td>
+<td>首先满足实际日常数据目录可更改；手动备份的导出位置另外选择，两者互不替代</td>
+</tr>
+<tr>
+<td>延期状态</td>
+<td>用户手动设置；超过结束日期不自动改为延期</td>
+</tr>
+<tr>
+<td>删除项目</td>
+<td>永久删除该项目及所属内容；父项目删除包含全部子项目</td>
+</tr>
+<tr>
+<td>打包清空</td>
+<td>安装包不携带现有项目或演示数据；不清空正在使用的网页版，也不清空已有桌面用户的数据</td>
+</tr>
+<tr>
+<td>安装包体积</td>
+<td>当前以功能完整和独立运行优先，不将压缩体积作为本版验收门槛</td>
+</tr>
+<tr>
+<td>版本更新</td>
+<td>修改源代码、验证后重新生成安装包；不直接修改已生成的安装包内部文件</td>
+</tr>
+</tbody></table></div>
+<h3 id="heading-9">2.3 不在本版范围内</h3>
+<p>本版不提供账号登录、多人实时协作、云同步、权限分级、自动备份、自动更新、手机应用、第三层项目目录、任务依赖自动排程、人员冲突自动处理、资源负载计算或独立附件管理。</p>
+<p>原 Excel 用于参考字段与管理方式，不等于承诺通用 Excel 导入、原工作簿公式兼容或原 Sheet 的逐项复刻。当前任务导出为 CSV，完整恢复使用本工具的 JSON 备份。</p>
+<h2 id="heading-10">3. 信息架构与使用流程</h2>
+<h3 id="heading-11">3.1 页面结构</h3>
+<pre><code class="language-text">项目工作台
+├─ 全部项目
+│  ├─ 父项目（展开／收起）
+│  │  └─ 子项目
+│  └─ 新建项目
+├─ 我的项目（目录标题可改名）
+│  ├─ 父项目名称、展开箭头、添加子项目“＋”
+│  │  └─ 子项目名称
+│  └─ 新建项目
+└─ 记录与备份
+   ├─ 本机保存与实际数据目录
+   ├─ 完整备份导出与恢复
+   └─ 任务回收区
+
+进入任一项目或子项目
+├─ 排期任务表
+├─ 甘特图
+├─ 情况说明
+└─ 历史记录
+</code></pre>
+<p>侧栏与“全部项目”都使用两级目录展示，并同步展开状态。侧栏父项目展开后只列出子项目，不在分支底部再放“新建子项目”文字入口；通过父项目旁的“＋”创建子项目。</p>
+<h3 id="heading-12">3.2 核心流程</h3>
+<p><strong>首次使用：</strong> 安装并打开 → 空白工作区 → 新建项目／子项目 → 新建任务 → 设置排期 → 查看甘特图。</p>
+<p><strong>日常推进：</strong> 打开项目 → 查看任务与时间安排 → 更新任务状态、进度或日期 → 在情况说明中追加当天记录 → 确认保存 → 关闭程序。</p>
+<p><strong>数据管理：</strong> 打开记录与备份 → 查看实际数据目录 → 按需迁移目录，或手动导出完整备份 → 需要恢复时预览并确认覆盖。</p>
+<p><strong>项目收尾：</strong> 暂时结束但需要保留资料时归档；明确不再需要时永久删除。任务回收与项目永久删除是不同操作。</p>
+<h2 id="heading-13">4. 项目与子项目管理</h2>
+<h3 id="heading-14">4.1 功能需求</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>行为与规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PRJ-01</td>
+<td>新建与编辑项目</td>
+<td>输入项目名称和项目说明后保存；名称不能为空，最多 100 字符。保存成功后列表和侧栏同步更新</td>
+</tr>
+<tr>
+<td>PRJ-02</td>
+<td>新建子项目</td>
+<td>在有效父项目下创建；子项目与父项目分别保存自己的工作内容；不允许子项目继续创建第三级</td>
+</tr>
+<tr>
+<td>PRJ-03</td>
+<td>两级目录展开</td>
+<td>支持展开、收起和进入项目；“全部项目”与侧栏保持一致的层级与展开状态</td>
+</tr>
+<tr>
+<td>PRJ-04</td>
+<td>快捷改名</td>
+<td>支持双击侧栏项目名称改名，Enter 保存、Esc 取消；“我的项目”标题也可修改</td>
+</tr>
+<tr>
+<td>PRJ-05</td>
+<td>项目概览</td>
+<td>全部项目展示名称、说明、任务完成数／总数、归档状态及可用操作</td>
+</tr>
+<tr>
+<td>PRJ-06</td>
+<td>归档与恢复</td>
+<td>归档保留内容并从活跃侧栏收起，仍可在全部项目中查看和恢复</td>
+</tr>
+<tr>
+<td>PRJ-07</td>
+<td>永久删除</td>
+<td>显示项目名称、影响范围与确认操作；确认后删除对应项目的全部所属内容</td>
+</tr>
+</tbody></table></div>
+<h3 id="heading-15">4.2 层级与统计规则</h3>
+<ol>
+<li>每个项目最多只有一个父项目，最多支持两级。</li>
+<li>父项目可以直接拥有任务，同时拥有若干子项目。</li>
+<li>父项目任务表、甘特图与完成统计仅针对直接属于父项目的有效任务，不自动合并子项目任务。</li>
+<li>子项目的情况说明和历史记录独立于父项目。</li>
+<li>项目和任务的显示名称可重复；数据通过内部唯一标识关联，不能依赖名称区分归属。</li>
+</ol>
+<h3 id="heading-16">4.3 归档与删除规则</h3>
+<p>归档父项目后，父项目及其子项目的任务和情况说明进入只读状态。恢复父项目后，原本没有被单独归档的子项目可继续编辑；曾单独归档的子项目仍需单独恢复。</p>
+<p>永久删除父项目时，删除父项目、全部子项目及其任务、已回收任务、情况说明、旧版推进记录、修改历史与本机草稿，同时清理程序数据目录中已有旧备份里的相应项目内容。删除子项目不影响父项目及其他子项目。</p>
+<p>这里的“全部内容”指软件管理并归属于该项目的数据。用户此前手动导出到桌面、U 盘等位置的备份文件不在自动清理范围；软件也不删除用户目录中的无关文件。</p>
+<h2 id="heading-17">5. 排期任务表</h2>
+<h3 id="heading-18">5.1 任务字段</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>输入要求</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>任务名称</td>
+<td>必填，最多 500 字符</td>
+<td>描述需要完成的事项</td>
+</tr>
+<tr>
+<td>分类</td>
+<td>选填</td>
+<td>支持已有选项和自定义输入；分类与状态下拉控件采用一致外观</td>
+</tr>
+<tr>
+<td>负责人</td>
+<td>选填文本</td>
+<td>多人可用顿号分隔；是记录文字，不对应登录账号</td>
+</tr>
+<tr>
+<td>开始日期</td>
+<td>必填有效日期</td>
+<td>与结束日期、工期联动</td>
+</tr>
+<tr>
+<td>结束日期</td>
+<td>必填有效日期</td>
+<td>不得早于开始日期</td>
+</tr>
+<tr>
+<td>工期</td>
+<td>正整数</td>
+<td>按自然日计算，包含开始日与结束日</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>必选</td>
+<td>未开始、进行中、已完成、阻塞、延期</td>
+</tr>
+<tr>
+<td>进度</td>
+<td>0～100 的整数</td>
+<td>支持滑块和数字输入，与状态联动</td>
+</tr>
+<tr>
+<td>问题详述／任务说明</td>
+<td>选填文本</td>
+<td>用于背景、要求、问题和验收说明</td>
+</tr>
+<tr>
+<td>所属项目、唯一标识、回收标记</td>
+<td>系统维护</td>
+<td>不由用户直接修改标识</td>
+</tr>
+</tbody></table></div>
+<p>当前校验边界：日期范围为 1900-01-01～2199-12-31；分类、负责人、任务说明分别最多 10,000 字符。输入超限或格式无效时应提示修改，不能保存为无效数据。</p>
+<h3 id="heading-19">5.2 功能需求</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>行为与规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TSK-01</td>
+<td>新建和编辑任务</td>
+<td>通过新建按钮、表格添加入口、双击任务行或编辑按钮进入；点击保存后提交，取消不提交</td>
+</tr>
+<tr>
+<td>TSK-02</td>
+<td>日期和工期联动</td>
+<td>开始日期、结束日期、工期任一项修改后，按统一规则更新其余关联值</td>
+</tr>
+<tr>
+<td>TSK-03</td>
+<td>状态和进度联动</td>
+<td>按第 5.4 节统一处理；任务表与甘特图展示同一份结果</td>
+</tr>
+<tr>
+<td>TSK-04</td>
+<td>搜索和筛选</td>
+<td>支持任务名称、分类、任务说明文字搜索，以及状态和负责人筛选</td>
+</tr>
+<tr>
+<td>TSK-05</td>
+<td>查看任务详情</td>
+<td>选中任务行后在下方查看任务说明</td>
+</tr>
+<tr>
+<td>TSK-06</td>
+<td>导出任务表</td>
+<td>导出当前筛选结果为可由 Excel 打开的 CSV</td>
+</tr>
+<tr>
+<td>TSK-07</td>
+<td>回收与恢复任务</td>
+<td>回收后从任务表和甘特图隐藏；在任务回收区恢复，任务内容与历史保留</td>
+</tr>
+</tbody></table></div>
+<p>负责人筛选以填写的完整负责人文字为选项。例如“张三、李四”是一个组合筛选项，不应在本版说明中宣传为独立人员账号或人员工作量分析。</p>
+<h3 id="heading-20">5.3 日期与工期规则</h3>
+<p><strong>工期＝结束日期与开始日期之间的天数＋1。</strong> 周末和节假日计入工期。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开始和结束为同一天</td>
+<td>工期为 1 天</td>
+</tr>
+<tr>
+<td>9 月 15 日开始、9 月 20 日结束</td>
+<td>工期为 6 天</td>
+</tr>
+<tr>
+<td>修改开始日期</td>
+<td>保持原工期，相应移动结束日期</td>
+</tr>
+<tr>
+<td>修改工期</td>
+<td>保持开始日期，重新计算结束日期</td>
+</tr>
+<tr>
+<td>修改结束日期</td>
+<td>保持开始日期，重新计算工期</td>
+</tr>
+<tr>
+<td>结束日期早于开始日期，或工期不是正整数</td>
+<td>阻止提交并提示原因</td>
+</tr>
+</tbody></table></div>
+<p>甘特图左右端手柄直接调整对应边界日期，另一端日期保持不变，再重新计算工期。</p>
+<h3 id="heading-21">5.4 状态与进度规则</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>显示颜色</th>
+<th>业务含义</th>
+<th>主动选择该状态时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>未开始</td>
+<td>灰色</td>
+<td>尚未开始执行</td>
+<td>进度设为 0%</td>
+</tr>
+<tr>
+<td>进行中</td>
+<td>青绿色</td>
+<td>正在推进</td>
+<td>保留原进度；原为 100% 时改为 99%</td>
+</tr>
+<tr>
+<td>已完成</td>
+<td>绿色</td>
+<td>任务完成</td>
+<td>进度设为 100%</td>
+</tr>
+<tr>
+<td>阻塞</td>
+<td>橙黄色</td>
+<td>因问题暂时无法推进</td>
+<td>保留原进度；原为 100% 时改为 99%</td>
+</tr>
+<tr>
+<td>延期</td>
+<td>红色</td>
+<td>用户判断任务已延期</td>
+<td>保留原进度；原为 100% 时改为 99%</td>
+</tr>
+</tbody></table></div>
+<p>修改进度时遵循以下规则：</p>
+<ul>
+<li>进度达到 100%，状态自动变为“已完成”。</li>
+<li>“未开始”任务的进度改为 1%～99%，状态变为“进行中”。</li>
+<li>“已完成”任务的进度降为 0%，状态变为“未开始”；降为 1%～99%，状态变为“进行中”。</li>
+<li>“进行中、阻塞、延期”的进度改为 0%～99% 时保留原状态，不仅因进度归零就强制改成“未开始”。</li>
+<li>“延期”由用户手动设置；系统不因当前日期超过结束日期自动修改状态。</li>
+</ul>
+<h2 id="heading-22">6. 甘特图</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>行为与规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GNT-01</td>
+<td>展示任务排期</td>
+<td>一行一项任务；任务条横向长度对应日期范围，内部填充反映进度，颜色对应状态</td>
+</tr>
+<tr>
+<td>GNT-02</td>
+<td>调整查看范围</td>
+<td>支持日／周／月尺度、视图开始日期、“今天”和横向滚动；改变视图不修改任务日期</td>
+</tr>
+<tr>
+<td>GNT-03</td>
+<td>拖动任务条</td>
+<td>拖动中部整体移动开始和结束日期，工期保持不变；释放后提交</td>
+</tr>
+<tr>
+<td>GNT-04</td>
+<td>调整任务周期</td>
+<td>拖动左右端手柄分别调整开始或结束日期，更新工期；不允许生成结束早于开始的任务</td>
+</tr>
+<tr>
+<td>GNT-05</td>
+<td>准确调整排期</td>
+<td>选中任务后，下方展示任务名称、开始日期、结束日期、工期、状态与“保存调整”按钮</td>
+</tr>
+<tr>
+<td>GNT-06</td>
+<td>数据同步</td>
+<td>保存后排期任务表、甘特图和历史记录保持一致</td>
+</tr>
+<tr>
+<td>GNT-07</td>
+<td>超出视图提示</td>
+<td>显示查看日期范围及视图之外的任务数量，帮助用户区分未显示与任务被删除</td>
+</tr>
+<tr>
+<td>GNT-08</td>
+<td>键盘操作</td>
+<td>任务条获得焦点后，左右键移动一天，Shift＋左右键调整结束日期，Enter 打开任务编辑</td>
+</tr>
+</tbody></table></div>
+<p><strong>界面要求：</strong> 左侧任务信息与右侧时间轴分层清晰，横向滚动时任务条与固定列边界不能产生错误覆盖；可见区域中的进度文字、手柄应可读可操作。“调整排期”中的标签、文字、输入框和按钮对齐，不能沿用截图中的高低错位。</p>
+<p>甘特图允许多个任务时间重叠；本版不据此提示人员冲突或自动重排。任务进度可通过任务编辑弹窗修改；下方调整区主要用于日期、工期与状态。</p>
+<h2 id="heading-23">7. 情况说明与每日推进</h2>
+<h3 id="heading-24">7.1 定位</h3>
+<p>情况说明是每个项目或子项目的一份持续编辑文档，用于记录项目进展、当天完成内容、问题与下一步计划。它承接早期每日推进表的记录需求，但不提供旧版说明快照或历史版本切换。</p>
+<p>可通过表格组织每日内容，例如：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>任务／事项</th>
+<th>当天完成内容</th>
+<th>问题或阻塞</th>
+<th>下一步计划</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2026-09-16</td>
+<td>接口联调</td>
+<td>完成登录流程验证</td>
+<td>测试账号待补充</td>
+<td>验证权限接口</td>
+</tr>
+</tbody></table></div>
+<p>此表仅说明使用方式，不作为安装包预置数据。说明中的文字和表格不自动回写任务状态或进度，用户需在任务功能中另行更新。</p>
+<h3 id="heading-25">7.2 编辑与颜色需求</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>行为与规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NTE-01</td>
+<td>编辑当前说明</td>
+<td>支持文字输入、段落和表格；每个项目只保留最新保存的一份说明</td>
+</tr>
+<tr>
+<td>NTE-02</td>
+<td>加粗</td>
+<td>保留 B 加粗工具</td>
+</tr>
+<tr>
+<td>NTE-03</td>
+<td>字体颜色入口</td>
+<td>按钮仅显示“字体颜色”文字，移除 A 符号、下划线色条和附加下拉符号</td>
+</tr>
+<tr>
+<td>NTE-04</td>
+<td>色板</td>
+<td>使用网格色块式面板，包含自动、主题颜色及深浅色阶、标准色；不采用原生渐变调色面板作为主要入口</td>
+</tr>
+<tr>
+<td>NTE-05</td>
+<td>取色器</td>
+<td>提供屏幕取色操作，Esc 取消；不支持取色的运行环境应明确提示，色板仍可用</td>
+</tr>
+<tr>
+<td>NTE-06</td>
+<td>颜色应用</td>
+<td>已选中文字时作用于选区，操作色板不能丢失选区；没有选区时影响后续输入；“自动”恢复默认文字颜色</td>
+</tr>
+<tr>
+<td>NTE-07</td>
+<td>表格</td>
+<td>可设置行列数后插入表格；在表格内支持添加／删除行列、删除表格和调整列宽</td>
+</tr>
+<tr>
+<td>NTE-08</td>
+<td>保存反馈</td>
+<td>支持自动保存和“保存说明”；展示正在保存、已保存或保存失败等明确状态</td>
+</tr>
+</tbody></table></div>
+<p>工具栏及颜色面板需删除以下界面项：</p>
+<ul>
+<li>斜体 I 按钮。</li>
+<li>撤销、重做按钮。</li>
+<li>色号输入框、对应的“应用”按钮。</li>
+<li>编辑器底部“仅保存当前说明……”等说明性提示文字。</li>
+<li>说明历史版本列表、历史正文备份与载入历史说明入口。</li>
+</ul>
+<p>删除上述工具栏入口不等于清除已有文档中的文字格式，也不要求禁用编辑器原有键盘编辑能力。</p>
+<h3 id="heading-26">7.3 保存与边界</h3>
+<ol>
+<li>停止输入约 1.2 秒后尝试自动保存，用户也可手动保存。</li>
+<li>切换项目、切换页面或正常关闭桌面窗口前，需要处理尚未完成的说明保存。</li>
+<li>保存失败不能显示“已保存”；保留当前编辑内容，提供失败提示和重试机会。</li>
+<li>异常中断后可提示恢复尚未提交的本机草稿；草稿用于避免编辑丢失，不是可浏览的说明历史版本。</li>
+<li>修改历史可记录说明保存时间和操作类型，不保存当时的说明正文快照。</li>
+<li>手动完整备份包含当前说明；恢复旧备份时，每个项目只保留其最后保存的说明。</li>
+<li>插入表格时行数为 1～20、列数为 1～10，插入后可继续增减行列。</li>
+<li>当前说明保存内容的上限为序列化后 250,000 字符，包含文字及格式结构，不能理解为可输入 25 万汉字；超限时提示并阻止提交。</li>
+</ol>
+<h2 id="heading-27">8. 历史记录</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>行为与规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>HIS-01</td>
+<td>记录有效变更</td>
+<td>保存项目和任务创建、编辑、排期调整、状态变更、归档、恢复等操作的时间与描述</td>
+</tr>
+<tr>
+<td>HIS-02</td>
+<td>查看变更详情</td>
+<td>任务修改展示相关字段的变更内容，便于回看日期、状态和进度调整</td>
+</tr>
+<tr>
+<td>HIS-03</td>
+<td>搜索和筛选</td>
+<td>支持文字搜索及按任务筛选，按时间查看记录</td>
+</tr>
+<tr>
+<td>HIS-04</td>
+<td>说明保存记录</td>
+<td>记录保存操作，不提供说明旧正文恢复能力</td>
+</tr>
+<tr>
+<td>HIS-05</td>
+<td>兼容旧推进记录</td>
+<td>如已有数据或旧备份包含独立每日推进记录，在历史记录中保留只读查看入口，不新增旧版记录</td>
+</tr>
+</tbody></table></div>
+<p>历史记录用于回顾实际保存过的业务操作，不承诺永久不可删除的审计存档。项目永久删除会删除其历史，完整备份恢复会替换当前历史；未提交的表单输入不应当作已保存业务记录。</p>
+<h2 id="heading-28">9. 本地保存与数据目录</h2>
+<h3 id="heading-29">9.1 数据保存原则</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>行为与规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DAT-01</td>
+<td>持久保存</td>
+<td>项目、任务、当前说明、历史等保存到本机；正常重开继续读取</td>
+</tr>
+<tr>
+<td>DAT-02</td>
+<td>保存反馈</td>
+<td>成功以本地持久写入完成为准；失败说明原因，不提示虚假成功</td>
+</tr>
+<tr>
+<td>DAT-03</td>
+<td>显示真实目录</td>
+<td>在“记录与备份”显示当前实际使用的数据目录</td>
+</tr>
+<tr>
+<td>DAT-04</td>
+<td>选择数据目录</td>
+<td>支持打开系统文件夹选择窗口，以及输入完整路径</td>
+</tr>
+<tr>
+<td>DAT-05</td>
+<td>迁移并使用</td>
+<td>迁移当前数据库和原目录内已有的程序备份，校验成功后切换日常保存位置</td>
+</tr>
+<tr>
+<td>DAT-06</td>
+<td>配置持久化</td>
+<td>退出、重启及正常版本升级后继续使用所选目录</td>
+</tr>
+<tr>
+<td>DAT-07</td>
+<td>异常保护</td>
+<td>所选磁盘或数据库不可用时提示错误，不静默创建空白工作区</td>
+</tr>
+<tr>
+<td>DAT-08</td>
+<td>防止旧页面覆盖</td>
+<td>多个本地页面持有不同数据版本时，拒绝用过期版本覆盖较新的数据，并提示重新加载处理</td>
+</tr>
+</tbody></table></div>
+<p>正常记录保存规则：项目和任务表单点击保存提交；甘特图拖动释放后提交，下方排期表单点击“保存调整”提交；情况说明支持自动保存。<strong>自动保存不是自动备份。</strong></p>
+<h3 id="heading-30">9.2 数据位置</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>位置或规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>桌面版默认数据库</td>
+<td><code>%APPDATA%\ProjectWorkbench\data\workbench.sqlite</code></td>
+</tr>
+<tr>
+<td>桌面版目录设置</td>
+<td><code>%APPDATA%\ProjectWorkbench\data-location.json</code></td>
+</tr>
+<tr>
+<td>网页版默认数据库</td>
+<td><code>&lt;项目目录&gt;\data\workbench.sqlite</code></td>
+</tr>
+<tr>
+<td>网页版目录设置</td>
+<td><code>&lt;项目目录&gt;\data-location.json</code></td>
+</tr>
+<tr>
+<td>用户自选数据目录</td>
+<td>迁移成功后代替默认数据目录，界面显示实际位置</td>
+</tr>
+<tr>
+<td>安装目录</td>
+<td>存放程序文件，与日常数据保存位置分别管理</td>
+</tr>
+</tbody></table></div>
+<p>桌面版和网页版默认独立保存数据，互不自动同步。需要转移内容时使用手动完整备份导出和恢复。完整备份不负责改变目标电脑的数据目录设置。</p>
+<h3 id="heading-31">9.3 数据目录迁移流程</h3>
+<ol>
+<li>用户进入“记录与备份”，点击“更改数据目录”。</li>
+<li>通过“选择文件夹”或输入绝对路径选择目标。系统选择窗口应显示在当前程序／网页窗口前方，避免被遮挡。</li>
+<li>目标应为新目录或空目录；拒绝非空目录、当前目录、当前目录的上级或下级、磁盘根目录、文件路径及链接目录。</li>
+<li>用户点击“迁移并使用”后执行迁移。仅选择目录或取消对话框不触发迁移。</li>
+<li>将当前数据库及原目录内已有程序备份复制到目标并验证完整性。</li>
+<li>校验通过后记录新位置，后续写入使用新目录，再清理旧目录中对应的程序数据文件。</li>
+<li>界面更新实际路径；重新打开仍读取新目录中的内容。</li>
+</ol>
+<p><strong>失败处理：</strong> 新目录启用前失败，继续使用原目录并保留原数据；目标中的无关既有文件不应被覆盖。如果新目录已成功启用，但旧目录部分文件未能移除，应明确提示“新目录已启用，旧目录有残留且不再更新”，不能误报为完全回滚。</p>
+<h2 id="heading-32">10. 手动备份、恢复与删除边界</h2>
+<h3 id="heading-33">10.1 完整备份</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>行为与规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BKP-01</td>
+<td>手动导出</td>
+<td>用户主动点击“导出完整备份”，选择保存文件夹和文件名</td>
+</tr>
+<tr>
+<td>BKP-02</td>
+<td>完整内容</td>
+<td>包含项目层级、归档项目、有效及回收任务、当前说明、历史、旧版推进记录和业务设置</td>
+</tr>
+<tr>
+<td>BKP-03</td>
+<td>结果反馈</td>
+<td>保存成功后提示实际结果；取消不生成文件，写入失败不提示成功</td>
+</tr>
+<tr>
+<td>BKP-04</td>
+<td>备份校验</td>
+<td>恢复前检查文件格式、数据版本、字段、引用关系、日期、状态与说明内容</td>
+</tr>
+<tr>
+<td>BKP-05</td>
+<td>恢复预览</td>
+<td>显示项目、任务和说明等数量；告知恢复将替换当前数据</td>
+</tr>
+<tr>
+<td>BKP-06</td>
+<td>确认恢复</td>
+<td>明确确认后整体替换，不做合并；失败不得用无效或部分数据覆盖原记录</td>
+</tr>
+<tr>
+<td>BKP-07</td>
+<td>不自动备份</td>
+<td>不定时备份，不在恢复、升级或目录迁移时额外生成自动备份文件</td>
+</tr>
+</tbody></table></div>
+<p>补充规则：</p>
+<ul>
+<li>兼容本工具可识别的旧版备份；说明历史版本按“仅保留当前说明”规则归并。</li>
+<li>当前完整备份恢复入口最大接收 15 MB 文件，超过限制时提示，不截断导入。</li>
+<li>手动备份是某一时点的独立副本；后续修改或删除不会自动同步到用户另存的文件。</li>
+<li>网页版选择导出位置依赖浏览器的保存文件能力；不支持时明确提示兼容性，不能静默导出到不可控位置并声称已选择路径。</li>
+<li>CSV 仅包含当前导出的任务表内容，不能代替完整 JSON 备份。</li>
+</ul>
+<h3 id="heading-34">10.2 各种“保存、删除”行为对照</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>影响内容</th>
+<th>能否通过软件对应入口恢复</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>保存情况说明</td>
+<td>替换当前说明，保留最新内容</td>
+<td>不提供说明历史版本恢复</td>
+</tr>
+<tr>
+<td>归档项目</td>
+<td>内容保留，相关任务和说明只读</td>
+<td>可以恢复项目</td>
+</tr>
+<tr>
+<td>回收任务</td>
+<td>隐藏任务，保留任务内容和历史</td>
+<td>可以从任务回收区恢复</td>
+</tr>
+<tr>
+<td>永久删除项目</td>
+<td>删除项目及所属内容，父项目含子项目</td>
+<td>不能从任务回收区恢复</td>
+</tr>
+<tr>
+<td>导出完整备份</td>
+<td>在用户选择位置生成独立文件</td>
+<td>可以选择有效备份整体恢复</td>
+</tr>
+<tr>
+<td>恢复完整备份</td>
+<td>替换当前工作区业务数据</td>
+<td>不自动保留恢复前副本</td>
+</tr>
+<tr>
+<td>迁移数据目录</td>
+<td>转移实际保存位置，内容保持一致</td>
+<td>不是备份或数据重置</td>
+</tr>
+</tbody></table></div>
+<p>“所有记录保存”的边界是：对正常保存后的业务数据提供持续保留；用户明确执行永久删除、覆盖恢复，以及已经确认取消说明历史版本时，按相应规则处理。</p>
+<h2 id="heading-35">11. 桌面窗口与交互要求</h2>
+<h3 id="heading-36">11.1 窗口需求</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>需求</th>
+<th>行为与规则</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WIN-01</td>
+<td>独立桌面窗口</td>
+<td>安装后直接运行，不需要用户打开浏览器进入页面</td>
+</tr>
+<tr>
+<td>WIN-02</td>
+<td>自定义关闭</td>
+<td>不使用 Windows 原生标题栏关闭按钮；在程序右上角设计清晰的“×”</td>
+</tr>
+<tr>
+<td>WIN-03</td>
+<td>默认居中</td>
+<td>启动时在当前显示屏可用工作区居中，避免被任务栏挡住</td>
+</tr>
+<tr>
+<td>WIN-04</td>
+<td>默认 16∶9</td>
+<td>窗口按 16∶9 初始化，屏幕较小时等比缩小；不强制所有电脑采用同一像素大小</td>
+</tr>
+<tr>
+<td>WIN-05</td>
+<td>移动与缩放</td>
+<td>顶部空白区域可拖动窗口，边缘可调整大小并维持比例；关闭按钮区域不能被拖动区域吞掉</td>
+</tr>
+<tr>
+<td>WIN-06</td>
+<td>弹窗中的关闭</td>
+<td>业务弹窗打开时仍可找到程序退出入口；同时保留业务弹窗自身的取消／关闭操作，两者含义清楚</td>
+</tr>
+<tr>
+<td>WIN-07</td>
+<td>安全退出</td>
+<td>点击“×”先处理说明和正在进行的保存；保存失败保持窗口，未提交表单支持取消退出</td>
+</tr>
+<tr>
+<td>WIN-08</td>
+<td>单实例使用</td>
+<td>重复打开同一用户配置的桌面程序时回到已有窗口，避免重复工作区误操作</td>
+</tr>
+</tbody></table></div>
+<p>设计参考尺寸为最大约 1440×810；实际按显示屏工作区缩放。验收按视觉比例、居中及内容可操作性判断，允许 Windows 缩放和边框取整带来的少量像素差异。</p>
+<h3 id="heading-37">11.2 关键界面要求</h3>
+<ul>
+<li>字体、表格行、字段标签和按钮对齐，任务表与甘特图控制区的日期、工期、状态控件保持一致。</li>
+<li>任务弹窗的分类和状态下拉框使用相同边框、高度、字体、箭头及展开列表风格；分类仍允许输入自定义内容。</li>
+<li>有空白工作区、无筛选结果、无说明内容等明确状态，并在适当位置提供已有的新建入口。</li>
+<li>归档状态、任务状态、保存状态和失败原因采用文字表达，不能只依赖颜色。</li>
+<li>文件夹选择窗口显示在前方；选择完成或取消后正常返回原页面，不留下置顶遮挡窗口。</li>
+<li>桌面专用窗口栏只在桌面版展示，不破坏网页版原有布局和启动流程。</li>
+</ul>
+<h2 id="heading-38">12. 异常处理与非功能要求</h2>
+<h3 id="heading-39">12.1 关键异常</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>异常</th>
+<th>预期处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>名称为空、日期错误、进度越界</td>
+<td>阻止提交，说明具体问题，保留可修改的输入</td>
+</tr>
+<tr>
+<td>本地保存失败或服务不可用</td>
+<td>显示失败，保留编辑内容；关闭流程不得假装成功后丢弃未保存说明</td>
+</tr>
+<tr>
+<td>数据目录没有写入权限或空间不足</td>
+<td>提示失败；新目录尚未启用时继续保留原目录和原数据</td>
+</tr>
+<tr>
+<td>目标目录非空或不符合规则</td>
+<td>拒绝迁移，不覆盖目标既有文件</td>
+</tr>
+<tr>
+<td>自选磁盘未连接、数据库缺失</td>
+<td>明确提示检查磁盘或数据位置，不创建看似“资料被清空”的新工作区</td>
+</tr>
+<tr>
+<td>取消取色、目录选择、备份保存或恢复确认</td>
+<td>返回原页面，不产生对应的数据变更</td>
+</tr>
+<tr>
+<td>备份格式错误、不支持的版本或超过大小限制</td>
+<td>不导入，不覆盖当前数据</td>
+</tr>
+<tr>
+<td>多页面数据版本冲突</td>
+<td>提示当前页面数据已过期，避免旧状态覆盖新状态</td>
+</tr>
+<tr>
+<td>项目或父项目已归档</td>
+<td>说明只读原因，并指引到全部项目恢复</td>
+</tr>
+<tr>
+<td>甘特条超出查看范围</td>
+<td>显示范围和数量提示，允许调整视图查看</td>
+</tr>
+</tbody></table></div>
+<h3 id="heading-40">12.2 非功能要求</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>需求与边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>离线能力</td>
+<td>桌面版的项目、任务、甘特图、说明、历史和本地文件操作不依赖互联网</td>
+</tr>
+<tr>
+<td>运行环境</td>
+<td>交付目标为 Windows 10／11 64 位；桌面安装包包含运行依赖，不要求接收者安装 Node.js 等开发工具</td>
+</tr>
+<tr>
+<td>数据一致性</td>
+<td>同一任务在任务表、甘特图和历史记录中的已保存变更一致；导入及目录迁移需要完整性校验</td>
+</tr>
+<tr>
+<td>数据隔离</td>
+<td>桌面与网页默认数据互不覆盖；不同 Windows 用户使用各自的桌面数据配置</td>
+</tr>
+<tr>
+<td>本机安全</td>
+<td>本地服务仅供本机使用；不将当前工作资料随安装包分发，不向远程服务自动上传业务内容</td>
+</tr>
+<tr>
+<td>可用性</td>
+<td>常用输入、下拉选择、日期、甘特图和保存操作有清晰反馈；表格或宽时间轴使用滚动而非遮挡关键内容</td>
+</tr>
+<tr>
+<td>持续保存</td>
+<td>以正常保存、正常退出和重启后的数据完整性为基础；本版不承诺没有手动备份时仍能抵御磁盘物理损坏</td>
+</tr>
+<tr>
+<td>容量与性能</td>
+<td>本版已设置单条内容和备份文件的校验边界；尚未约定项目总数、任务总数及特定设备上的响应时间指标，不在本文中虚构性能保证</td>
+</tr>
+</tbody></table></div>
+<h2 id="heading-41">13. 安装、分发与版本更新</h2>
+<h3 id="heading-42">13.1 交付内容</h3>
+<p>发布物包含 2.0.0 Windows x64 安装包和对应使用说明。用户可以选择安装位置，安装后从桌面或开始菜单打开。分发时无需发送开发文件夹或依赖目录。</p>
+<h3 id="heading-43">13.2 首次使用与升级</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>未使用过桌面版的 Windows 用户首次安装</td>
+<td>空白工作区，不含开发者项目、演示条目、任务、说明或历史</td>
+</tr>
+<tr>
+<td>同一用户再次打开</td>
+<td>继续读取此前已保存的桌面数据</td>
+</tr>
+<tr>
+<td>已使用旧桌面版的用户升级到 2.0</td>
+<td>保留项目、任务、当前说明及数据目录设置；旧说明历史版本不继续保留</td>
+</tr>
+<tr>
+<td>打包桌面版时原网页版仍有数据</td>
+<td>网页数据不被打包带出，也不被打包动作清空；原启动方式继续可用</td>
+</tr>
+<tr>
+<td>将安装包发给其他人</td>
+<td>对方独立安装和使用；安装包本身不包含发送者工作数据</td>
+</tr>
+<tr>
+<td>需要携带工作数据换电脑</td>
+<td>另行导出完整备份，在目标电脑明确确认恢复</td>
+</tr>
+<tr>
+<td>正常卸载后重新安装</td>
+<td>默认保留的用户数据可继续读取；不能依赖卸载来实现“清空所有记录”</td>
+</tr>
+</tbody></table></div>
+<h3 id="heading-44">13.3 后续版本发布流程</h3>
+<p>记录需求变更 → 修改源代码 → 验证核心功能与数据兼容 → 更新版本号与使用说明 → 生成新安装包 → 在隔离测试数据下检查首次启动和升级 → 分发。</p>
+<p>安装新版前应正常退出旧程序。版本迭代不应修改稳定的数据身份和保存规则，从而让用户误以为资料消失；若未来需要数据格式变更，必须另外说明迁移和兼容方案。本版不提供自动更新，也不通过直接改动现成安装包开展维护。</p>
+<h2 id="heading-45">14. 验收清单</h2>
+<p>以下用例作为发布与回归验收要求。涉及删除、恢复、升级的验证使用测试数据，不以真实工作资料作为实验对象。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>操作与条件</th>
+<th>通过标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC-01</td>
+<td>在新用户配置下安装并打开</td>
+<td>没有任何现有项目、演示任务、说明或历史</td>
+</tr>
+<tr>
+<td>AC-02</td>
+<td>新建父项目和两个子项目，切换两处目录</td>
+<td>层级一致，可展开收起；分支底部没有额外“新建子项目”入口；无第三级创建</td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td>分别给父项目和子项目创建任务与说明</td>
+<td>数据相互独立；父项目完成统计不汇总子项目</td>
+</tr>
+<tr>
+<td>AC-04</td>
+<td>修改任务开始日期、结束日期与工期</td>
+<td>按自然日且首尾计入联动；同日为 1 天；非法组合不能提交</td>
+</tr>
+<tr>
+<td>AC-05</td>
+<td>逐一切换五种状态，再修改进度</td>
+<td>状态、颜色和进度遵守第 5.4 节；延期可手动选，过期不自动变更</td>
+</tr>
+<tr>
+<td>AC-06</td>
+<td>在同一周期创建多个任务</td>
+<td>任务可并行显示和独立修改，不被强制排成串行</td>
+</tr>
+<tr>
+<td>AC-07</td>
+<td>打开任务创建弹窗并展开分类与状态</td>
+<td>两控件风格一致；分类可自定义；日期及进度可正常填写</td>
+</tr>
+<tr>
+<td>AC-08</td>
+<td>搜索、按负责人筛选并导出 CSV</td>
+<td>导出内容与当前筛选任务一致，能由 Excel 打开</td>
+</tr>
+<tr>
+<td>AC-09</td>
+<td>拖动甘特条及两端手柄</td>
+<td>日期和工期按操作变化；保存后任务表与历史同步</td>
+</tr>
+<tr>
+<td>AC-10</td>
+<td>在甘特图下方输入日期、工期与状态并保存</td>
+<td>字段对齐，状态可修改，提交值在任务表中一致</td>
+</tr>
+<tr>
+<td>AC-11</td>
+<td>横向滚动、切换日周月、移到任务范围以外</td>
+<td>固定列与任务条无错误覆盖；视图外有提示；只改变视图不修改任务</td>
+</tr>
+<tr>
+<td>AC-12</td>
+<td>在情况说明中选中文字并打开颜色面板</td>
+<td>入口只有“字体颜色”；具有主题色、标准色和取色器；没有色号输入和应用栏</td>
+</tr>
+<tr>
+<td>AC-13</td>
+<td>改色、取色和取消取色</td>
+<td>正确作用于选区或后续输入；取消不改变原颜色；选区不丢失</td>
+</tr>
+<tr>
+<td>AC-14</td>
+<td>检查说明工具栏并编辑已有格式内容</td>
+<td>没有 I、撤销、重做和底部说明文字；加粗、表格正常，旧内容格式不被无故清除</td>
+</tr>
+<tr>
+<td>AC-15</td>
+<td>修改说明，等待保存、切页并重新打开</td>
+<td>最新正文保留；没有说明历史版本入口；历史操作不含旧正文快照</td>
+</tr>
+<tr>
+<td>AC-16</td>
+<td>输入说明后立即点击桌面“×”</td>
+<td>先完成必要保存再退出；重开能看到最后修改</td>
+</tr>
+<tr>
+<td>AC-17</td>
+<td>模拟保存失败或存在未提交表单时退出</td>
+<td>保存失败保持窗口；未提交表单支持取消退出并保留输入</td>
+</tr>
+<tr>
+<td>AC-18</td>
+<td>归档父项目，然后恢复父项目</td>
+<td>父子任务和说明归档期间只读；子项目自身归档状态按规则保留</td>
+</tr>
+<tr>
+<td>AC-19</td>
+<td>回收一个任务，再从回收区恢复</td>
+<td>任务、排期、进度与历史保留；所属项目归档时不能直接恢复编辑</td>
+</tr>
+<tr>
+<td>AC-20</td>
+<td>永久删除测试父项目</td>
+<td>子项目、任务含回收区、说明、历史、草稿及程序旧备份对应内容一并清理；其他项目不受影响</td>
+</tr>
+<tr>
+<td>AC-21</td>
+<td>选择空目录并执行迁移，随后重启</td>
+<td>选择窗口在前方；新目录启用，内容不丢失；重启继续读取新目录</td>
+</tr>
+<tr>
+<td>AC-22</td>
+<td>取消目录选择，或选择非空／无权限目录</td>
+<td>不意外迁移，不覆盖已有目标文件；失败状态明确，原有效数据保留</td>
+</tr>
+<tr>
+<td>AC-23</td>
+<td>使已配置的数据磁盘暂时不可用</td>
+<td>明确报错，不自动生成新的空白工作区</td>
+</tr>
+<tr>
+<td>AC-24</td>
+<td>手动导出完整备份到指定位置</td>
+<td>文件位置和名称可选；包含当前说明及完整业务数据；取消不生成文件</td>
+</tr>
+<tr>
+<td>AC-25</td>
+<td>预览并恢复有效备份，再尝试无效备份</td>
+<td>有效备份经确认整体替换；无效备份不写入；不产生恢复前自动备份</td>
+</tr>
+<tr>
+<td>AC-26</td>
+<td>日常编辑、关闭重开、迁移与升级</td>
+<td>不生成新的自动备份文件；正常数据保存仍然工作</td>
+</tr>
+<tr>
+<td>AC-27</td>
+<td>打开桌面版并检查不同显示缩放下的窗口</td>
+<td>没有原生标题栏；右上角自定义“×”可用；默认居中、16∶9，适配工作区</td>
+</tr>
+<tr>
+<td>AC-28</td>
+<td>从旧桌面版升级，并启动既有网页版</td>
+<td>旧桌面业务数据和自选目录继续可用；网页版启动流程、功能与已有数据保留</td>
+</tr>
+</tbody></table></div>
+<h2 id="heading-46">15. 需求追溯与维护约定</h2>
+<h3 id="heading-47">15.1 关键反馈对应关系</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用户反馈</th>
+<th>本文位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>多项目、多任务并行；各自具备管理功能</td>
+<td>第 3～6 节，PRJ-02、TSK-01、GNT-01</td>
+</tr>
+<tr>
+<td>父子项目两级展开，删除对应全部内容</td>
+<td>第 4 节，PRJ-03、PRJ-07；第 10.2 节</td>
+</tr>
+<tr>
+<td>甘特条覆盖、调整区文字错位、缺少状态修改</td>
+<td>第 6 节，GNT-05 及界面要求</td>
+</tr>
+<tr>
+<td>增加延期状态、统一任务下拉框样式</td>
+<td>第 5.4 节；第 11.2 节</td>
+</tr>
+<tr>
+<td>不设置自动备份</td>
+<td>第 2.2 节，BKP-07</td>
+</tr>
+<tr>
+<td>情况说明只保留当前内容</td>
+<td>第 7.3 节，NTE-01、HIS-04</td>
+</tr>
+<tr>
+<td>字体色板、取色器及工具栏精简</td>
+<td>第 7.2 节，NTE-02～NTE-07</td>
+</tr>
+<tr>
+<td>字体颜色入口只要文字</td>
+<td>NTE-03</td>
+</tr>
+<tr>
+<td>修改日常数据目录，选择窗口置于前方</td>
+<td>第 9.3 节，DAT-03～DAT-07</td>
+</tr>
+<tr>
+<td>打包清空条目，但不影响已有网页版</td>
+<td>第 13.2 节，AC-01、AC-28</td>
+</tr>
+<tr>
+<td>2.0 自定义关闭、居中与 16∶9</td>
+<td>第 11.1 节，WIN-02～WIN-07</td>
+</tr>
+</tbody></table></div>
+<h3 id="heading-48">15.2 文档依据</h3>
+<p>本文依据本项目对话中的用户需求、后续澄清和截图反馈，并以现有 2.0.0 使用说明及源代码核对具体行为。前期提及的《补项管理_含可编辑甘特图.xlsx》和《修改要求1.docx》属于需求背景；本文按后续已明确的产品行为归纳，不逐条转录原附件。附件中的其他文字不视为独立执行指令。</p>
+<p>本次归纳没有新增账号、云服务、自动备份等需求。后续新增功能应单独记录需求目的、交互、数据影响和验收条件，再更新本文版本；已明确删除的界面与说明历史版本功能不应在迭代中无意恢复。</p>
+
+<footer class="doc-end"><span>项目工作台 · 产品需求文档 V2.0</span><span>文档结束 · 2026 年 9 月 16 日</span></footer>
+</main></div>
+</body></html>

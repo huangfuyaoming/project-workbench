@@ -1,0 +1,27 @@
+/* Timeline bars cannot overlap the fixed task columns or the date header. */
+.timeline-row{isolation:isolate;z-index:0}
+.gantt-header{position:relative;z-index:6}
+.gantt-bar .handle.left{left:2px}
+.gantt-bar .handle.right{right:2px}
+.gantt-bar .handle{width:min(8px,calc((100% - 4px)/3))}
+.gantt-bar.chosen{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.gantt-bar .bar-tooltip{bottom:auto;top:calc(100% + 5px);z-index:5}
+.gantt-row:has(.gantt-bar:hover),.gantt-row:has(.gantt-bar.dragging){position:relative;z-index:4}
+.project-directory-name{display:flex;align-items:center;gap:7px;min-width:180px}
+.project-directory-name.is-child{padding-left:28px;position:relative}
+.project-directory-name.is-child:before{content:'';position:absolute;left:12px;top:-22px;bottom:50%;width:15px;border-left:1px solid #dbe5ec;border-bottom:1px solid #dbe5ec}
+.directory-indent{width:25px;flex-shrink:0}
+.project-open{min-width:0;text-align:left}
+.project-open svg{flex-shrink:0}
+.project-open span{overflow-wrap:anywhere}
+.project-child-count{font-size:11px;line-height:20px;min-width:20px;text-align:center;padding:0 5px;border-radius:4px;background:#edf3f7;color:#7d899b}
+.project-child-row{background:#fbfcfe}
+.projects-table td:first-child{min-width:240px}
+.projects-table td:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:160px}
+.projects-table .row-actions{flex-wrap:wrap;min-width:210px}
+.projects-table .row-actions .button{padding:6px 10px;min-height:35px}
+.button.danger{color:#b43f39;border-color:#eac9c6}
+.button.danger:hover{background:#fff1ef;border-color:#d89790}
+.button.primary.danger{background:#b43f39;border-color:#b43f39;color:white}
+.button.primary.danger:hover{background:#97352f}
+.confirmation-body{white-space:pre-line;overflow-wrap:anywhere}

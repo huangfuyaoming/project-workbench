@@ -1,0 +1,26 @@
+/* Copy to ../forest.css and register theme-forest in registry.js.
+   Keep every selector scoped. Do not change component keys or business events. */
+:root.theme-forest {
+  --accent: #236349;
+  --soft: #edf4ef;
+  --sidebar: #e2ece5;
+  --muted: #536659;
+  --line: #cbdad0;
+  background: #edf4ef;
+}
+.theme-forest body { background: #edf4ef; }
+.theme-forest .sidebar { background: #e2ece5; }
+.theme-forest .brand svg { color: #236349; }
+.theme-forest .button.primary { background: #236349; border-color: #236349; }
+.theme-forest .button.primary:hover { background: #194d37; }
+.theme-forest .button { border-radius: 7px; }
+.theme-forest .tabs button.active { color: #236349; border-color: #236349; }
+.theme-forest .content { border-radius: 8px; }
+/* Keep the document surface and user-selected text colors intact. */
+.theme-forest .note-content .tiptap { background: #fff; color: #243247; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-forest *, .theme-forest *::before, .theme-forest *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

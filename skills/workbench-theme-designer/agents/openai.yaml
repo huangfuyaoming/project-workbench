@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目工作台风格设计"
+  short_description: "设计工作台配色、渐变与交互风格，生成可导入模板或独立主题并保留业务功能"
+  default_prompt: "使用 $workbench-theme-designer 为项目工作台设计一个新风格，先区分设计稿、配色模板或源码接入，再按我的要求交付。"

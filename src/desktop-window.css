@@ -1,0 +1,10 @@
+.desktop-app{--window-bar-height:40px;padding-top:var(--window-bar-height)}
+.desktop-titlebar{position:fixed;inset:0 0 auto;height:var(--window-bar-height);z-index:150;display:flex;align-items:center;background:#f6f8fa;border-bottom:1px solid #e3e9ef;user-select:none}
+.desktop-drag-area{flex:1;align-self:stretch;app-region:drag;-webkit-app-region:drag}
+.desktop-close{display:flex;align-items:center;justify-content:center;flex:none;width:36px;height:30px;margin:5px 8px;padding:0;border:0;border-radius:5px;background:transparent;color:#52667c;font-family:Arial,sans-serif;font-size:25px;font-weight:400;line-height:1;app-region:no-drag;-webkit-app-region:no-drag;cursor:pointer;transition:background .15s,color .15s}
+.desktop-close:hover{background:#f8e3e5;color:#b53c49}.desktop-close:active{background:#f0c9cf}.desktop-close:focus-visible{outline:2px solid #087f80;outline-offset:1px}
+.desktop-dialog-close{position:fixed;top:0;right:0;z-index:1}
+.desktop-app .app-shell{min-height:calc(100vh - var(--window-bar-height))}
+.desktop-app .sidebar{top:var(--window-bar-height)}
+.desktop-app .loading{min-height:calc(100vh - var(--window-bar-height))}
+.desktop-app .modal{max-height:calc(100vh - 72px)}

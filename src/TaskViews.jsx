@@ -1,0 +1,34 @@
+import React, {useState} from 'react';
+import {addDays,duration,normalizeProgress,statuses,today,shortDate,validateTask} from './model.js';
+import {Button,Empty,Icon,Modal,Progress,Status,exportCSV} from './ui.jsx';
+import ChoiceInput from './ChoiceInput.jsx';
+const categories=['前端','后端','算法'];
+
+export function ProjectForm({project,parent,onClose,onSave,busy,saveError}){
+ const [name,setName]=useState(project?.name||''),[description,setDescription]=useState(project?.description||'');
+ return <Modal title={project?'编辑项目':parent?'新建子项目':'新建项目'} onClose={onClose}><form onSubmit={async e=>{e.preventDefault();if(await onSave('project.save',{id:project?.id,name,description,parentId:parent?.id||null}))onClose();}}>{parent&&<p className="muted small">所属项目：{parent.name}</p>}<label>项目名称<input required maxLength={100} value={name} onChange={e=>setName(e.target.value)} placeholder="例如：产品迭代、会议纪要补项"/></label><label>项目说明<textarea value={description} maxLength={10000} onChange={e=>setDescription(e.target.value)} placeholder="记录项目目标或说明"/></label>{saveError&&<p role="alert" className="inline-error">{saveError}</p>}<footer><Button type="button" onClick={onClose}>取消</Button><Button primary disabled={busy||!name.trim()}>保存项目</Button></footer></form></Modal>;
+}
+export function TaskForm({task,projectId,onClose,onSave,busy,saveError}){
+ const [form,setForm]=useState(task?{...task}:{projectId,name:'',detail:'',category:'',owner:'',start:today(),end:today(),status:'未开始',progress:0});
+ const [error,setError]=useState('');
+ const field=(k,v)=>setForm(f=>['status','progress'].includes(k)?normalizeProgress(f,k,v):{...f,[k]:v});
+ const startChange=s=>{if(s){const days=duration(form);setForm(f=>({...f,start:s,end:addDays(s,Math.max(0,days-1))}));}else field('start',s);};
+ return <Modal title={task?'编辑任务':'新建任务'} className="task-modal" onClose={onClose}><form onSubmit={async e=>{e.preventDefault();try{validateTask(form);setError('');if(await onSave('task.save',form))onClose();}catch(err){setError(err.message);}}}>
+ <label>任务名称<input required maxLength={500} value={form.name} onChange={e=>field('name',e.target.value)} placeholder="要完成什么？"/></label>
+ <div className="form-grid"><div className="field-group"><span>分类</span><ChoiceInput label="分类" value={form.category} onChange={value=>field('category',value)} options={categories} editable placeholder="选择或输入分类"/></div><label>负责人<input value={form.owner} maxLength={200} onChange={e=>field('owner',e.target.value)} placeholder="多位负责人用顿号分隔"/></label></div>
+ <div className="form-grid three"><label>开始日期<input required min="1900-01-01" max="2199-12-31" type="date" value={form.start} onChange={e=>startChange(e.target.value)}/></label><label>结束日期<input required type="date" min={form.start} max="2199-12-31" value={form.end} onChange={e=>field('end',e.target.value)}/></label><label>工期（自然日）<input required type="number" min="1" max="109573" value={Number.isFinite(duration(form))?duration(form):''} onChange={e=>{const n=Number(e.target.value);if(n>=1&&form.start)field('end',addDays(form.start,n-1));}}/></label></div>
+ <div className="form-grid"><div className="field-group"><span>状态</span><ChoiceInput label="状态" value={form.status} onChange={value=>field('status',value)} options={statuses}/></div><div className="field-group"><span>进度</span><div className="progress-input"><input aria-label="任务进度滑块" type="range" min="0" max="100" step="1" value={form.progress||0} onChange={e=>field('progress',Number(e.target.value))}/><input aria-label="进度（%）" required type="text" inputMode="numeric" pattern="[0-9]{1,3}" maxLength={3} value={form.progress} onChange={e=>{const raw=e.target.value;if(/^\d{0,3}$/.test(raw)&&Number(raw)<=100)field('progress',raw===''?'':Number(raw));}}/><span>%</span></div></div></div>
+ <label>问题详述 / 任务说明<textarea maxLength={10000} rows="2" value={form.detail} onChange={e=>field('detail',e.target.value)} placeholder="补充任务背景、要求或验收标准"/></label>
+ {(error||saveError)&&<p role="alert" className="inline-error">{error||saveError}</p>}<footer><Button type="button" onClick={onClose}>取消</Button><Button primary disabled={busy}>保存任务</Button></footer></form></Modal>;
+}
+export function TaskTable({tasks,selected,onSelect,onEdit,onNew,onTrash,readOnly}){
+ const [search,setSearch]=useState(''),[status,setStatus]=useState(''),[owner,setOwner]=useState('');
+ const owners=[...new Set(tasks.map(t=>t.owner).filter(Boolean))];
+ const visible=tasks.filter(t=>(!status||t.status===status)&&(!owner||t.owner===owner)&&`${t.name} ${t.detail} ${t.category}`.toLowerCase().includes(search.toLowerCase()));
+ const task=tasks.find(t=>t.id===selected);
+ return <><div className="toolbar task-toolbar">{!readOnly&&<Button primary icon="plus" onClick={onNew}>新建任务</Button>}<div className="search"><Icon name="search"/><input aria-label="搜索任务名称" placeholder="搜索任务名称" value={search} onChange={e=>setSearch(e.target.value)}/></div><ChoiceInput label="筛选状态" value={status} onChange={setStatus} options={[{value:'',label:'全部状态'},...statuses]}/><ChoiceInput label="筛选负责人" value={owner} onChange={setOwner} options={[{value:'',label:'全部负责人'},...owners]}/><span className="spacer"/><Button icon="download" onClick={()=>exportCSV(visible)}>导出任务</Button></div>
+ <p className="table-summary">共 {visible.length} 项任务 · 工期按自然日计算</p>
+ <div className="table-wrap"><table className="task-table"><thead><tr><th className="check-col"/><th>任务名称</th><th>分类</th><th>负责人</th><th>开始日期</th><th>结束日期</th><th>工期</th><th>状态</th><th>进度</th><th>操作</th></tr></thead><tbody>{visible.map(t=><tr key={t.id} className={selected===t.id?'selected':''} onClick={()=>onSelect(t.id)} onDoubleClick={()=>!readOnly&&onEdit(t)}><td><input type="radio" aria-label={'选中 '+t.name} checked={selected===t.id} onChange={()=>onSelect(t.id)}/></td><td className="task-name"><button className="text-button" onClick={()=>onSelect(t.id)} title={t.name}>{t.name}</button></td><td>{t.category||'—'}</td><td>{t.owner||'待分配'}</td><td title={t.start}>{shortDate(t.start)}</td><td title={t.end}>{shortDate(t.end)}</td><td>{duration(t)}天</td><td><Status status={t.status}/></td><td><Progress value={t.progress}/></td><td><div className="row-actions">{!readOnly&&<><button className="icon-button" aria-label={'编辑 '+t.name} onClick={e=>{e.stopPropagation();onEdit(t);}}><Icon name="edit" size={16}/></button><button className="icon-button danger" aria-label={'回收 '+t.name} onClick={e=>{e.stopPropagation();onTrash(t);}}><Icon name="trash" size={16}/></button></>}</div></td></tr>)}</tbody></table>{!visible.length&&<Empty/>}</div>
+ {!readOnly&&<div className="table-end"><Button onClick={onNew} icon="plus">添加任务</Button></div>}
+ {task&&<section className="panel detail"><h3>选中任务 · {task.name}</h3><div className="task-description"><h4>问题详述</h4><p>{task.detail||'暂未填写说明'}</p></div>{!readOnly&&<button className="link detail-link" onClick={()=>onEdit(task)}>查看任务详情 <Icon name="arrow" size={16}/></button>}</section>}</>;
+}

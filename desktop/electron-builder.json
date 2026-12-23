@@ -1,0 +1,64 @@
+{
+  "appId": "cn.local.projectworkbench",
+  "productName": "项目工作台",
+  "electronVersion": "44.3.0",
+  "electronDist": "node_modules/electron/dist",
+  "directories": {
+    "app": "app",
+    "output": "../releases",
+    "buildResources": "assets"
+  },
+  "files": [
+    "main.cjs",
+    "preload.cjs",
+    "package.json",
+    "web/**/*",
+    "backend/server.mjs",
+    "assets/icon.png",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
+  "extraResources": [
+    {
+      "from": "runtime",
+      "to": "runtime",
+      "filter": [
+        "node.exe",
+        "LICENSE"
+      ]
+    }
+  ],
+  "asar": false,
+  "afterPack": "after-pack.cjs",
+  "compression": "store",
+  "npmRebuild": false,
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "executableName": "ProjectWorkbench",
+    "icon": "assets/icon.ico",
+    "signAndEditExecutable": false
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowElevation": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "项目工作台",
+    "runAfterFinish": false,
+    "deleteAppDataOnUninstall": false,
+    "artifactName": "项目工作台-Setup-${version}-${arch}.${ext}",
+    "installerLanguages": [
+      "zh_CN"
+    ],
+    "language": "2052"
+  },
+  "publish": null
+}

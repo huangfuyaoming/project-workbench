@@ -1,0 +1,72 @@
+name: Validate and document
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workbench-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm validate:publication
+      - name: Prepare Chinese fonts and Chromium
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+          pnpm exec playwright install --with-deps chromium
+      - run: pnpm screenshots
+      - run: pnpm manual
+      - run: pnpm validate:publication --with-screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workbench-manual
+          path: |
+            docs/screenshots/
+            docs/user-manual.html
+          retention-days: 30
+
+  publish-documentation:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: workbench-manual
+          path: docs
+      - name: Commit verified screenshots and offline manual
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots docs/user-manual.html
+          if ! git diff --cached --quiet; then
+            git commit -m 'docs: refresh verified screenshots and offline manual [skip ci]'
+            git push origin HEAD:main
+          fi
