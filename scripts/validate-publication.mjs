@@ -17,5 +17,12 @@ for(const relative of files.filter(f=>f.endsWith('.md'))){
  }
 }
 if(missing.length)throw Error('失效本地链接：\n'+missing.join('\n'));
-if(includeScreenshots){const report=JSON.parse(await fs.readFile(path.join(sourceRoot,'docs/screenshots/capture-report.json'),'utf8'));if(report.result!=='passed'||report.screenshots.length!==11)throw Error('截图验证报告不完整');await fs.access(path.join(sourceRoot,'docs/user-manual.html'));}
+if(includeScreenshots){
+ const dir=path.join(sourceRoot,'docs/screenshots');
+ const report=JSON.parse(await fs.readFile(path.join(dir,'capture-report.json'),'utf8'));
+ const previews=['tasks','gantt','notes'].flatMap(view=>['classic','phantom','warhammer'].map(theme=>view+'-'+theme+'.png'));
+ if(report.result!=='passed'||new Set(report.screenshots).size!==11+previews.length||previews.some(file=>!report.screenshots.includes(file)))throw Error('截图验证报告不完整');
+ for(const name of report.screenshots)await fs.access(path.join(dir,name));
+ await fs.access(path.join(sourceRoot,'docs/user-manual.html'));
+}
 console.log('Publication files: '+files.length+'; local links and excluded-data checks passed.');

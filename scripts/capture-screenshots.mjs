@@ -57,7 +57,33 @@ try{
  const snapshot=JSON.stringify(await get());await page.getByRole('button',{name:'使用原版清爽风格',exact:true}).click();await page.getByRole('button',{name:'关闭风格设置',exact:true}).click();
  await page.locator('.tree-name').filter({hasText:'产品迭代 · 演示'}).first().click();await page.getByRole('button',{name:'排期任务表',exact:true}).waitFor();await shot('10-classic.png');assert.equal(JSON.stringify(await get()),snapshot);report.checks.push('Theme switch leaves business data unchanged');
  await page.getByRole('button',{name:'情况说明',exact:true}).click();await editor.waitFor();await page.getByRole('button',{name:'界面风格',exact:true}).click();await page.getByRole('button',{name:'使用战锤 40K风格',exact:true}).click();await page.getByRole('button',{name:'关闭风格设置',exact:true}).click();await shot('11-warhammer.png');
- await page.reload();assert.equal(await page.locator('html').getAttribute('data-theme'),'warhammer');report.checks.push('Appearance persists across reload');
+ await page.reload();await page.locator('.task-table').waitFor();assert.equal(await page.locator('html').getAttribute('data-theme'),'warhammer');report.checks.push('Appearance persists across reload');
+ // Keep the selection and work area identical across each set of three previews.
+ const themes=[['classic','原版清爽'],['phantom','P5 红黑'],['warhammer','战锤 40K']];
+ const views=[['tasks','排期任务表','.task-table'],['gantt','甘特图','.gantt-bar'],['notes','情况说明','.note-content .tiptap']];
+ for(const [view,label,selector] of views){
+  await page.getByRole('button',{name:label,exact:true}).click();
+  await page.locator(selector).first().waitFor();
+  if(view==='tasks')await page.locator('.task-table tbody tr').first().click();
+  if(view==='gantt')await page.getByRole('button',{name:'周',exact:true}).click();
+  if(view==='notes')await page.locator('.notes-heading [role="status"]').filter({hasText:/^已保存$/}).waitFor();
+  const baseline=JSON.stringify(await get());
+  for(const [id,name] of themes){
+   await page.getByRole('button',{name:'界面风格',exact:true}).click();
+   await page.getByRole('button',{name:'使用'+name+'风格',exact:true}).click();
+   await page.getByRole('button',{name:'关闭风格设置',exact:true}).click();
+   await page.mouse.move(0,0);
+   assert.equal(await page.locator('html').getAttribute('data-theme'),id);
+   await page.evaluate(async()=>{
+    await document.fonts.ready;
+    const assets=[...performance.getEntriesByType('resource')].filter(e=>/\.png$/.test(e.name));
+    await Promise.all(assets.map(e=>{const image=new Image();image.src=e.name;return image.decode();}));
+   });
+   await shot(view+'-'+id+'.png');
+  }
+  assert.equal(JSON.stringify(await get()),baseline);
+ }
+ report.checks.push('Three themes compared on tasks, Gantt and notes with unchanged data');
  assert.deepEqual(errors,[]);report.checks.push('No browser page errors');report.result='passed';
  await fs.writeFile(path.join(output,'capture-report.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
 }finally{
@@ -66,4 +92,3 @@ try{
  // Only remove this run's newly created temporary directory.
  await fs.rm(temporary,{recursive:true,force:true});
 }
-
