@@ -1,16 +1,18 @@
 # 项目工作台 · Project Workbench
 
-个人本机项目管理工具：两级项目目录、排期任务、可拖动甘特图、富文本情况说明和多种界面风格。支持浏览器与 Windows 桌面使用，业务数据保存在自己的电脑上。
-
-[图文用户手册](docs/用户手册.md) · [离线 HTML 手册](docs/user-manual.html) · [前后端设计](docs/前后端设计.md) · [数据保存与迁移](docs/数据保存与迁移.md) · [开发与运行](docs/开发与运行.md) · [全部文档](docs/README.md)
-
-## 界面风格预览
-
-点击下方截图可查看大图。在工作台右上角选择「界面风格」即可切换，下次打开时会沿用你的选择。
+一款可以换界面风格的个人项目管理工具。用任务表分配工作，在甘特图上拖动排期，把风险和决定写进项目说明。支持浏览器与 Windows 桌面，数据保存在本机。
 
 | 原版清爽 | P5 红黑 | 战锤 40K |
 | :---: | :---: | :---: |
-| [![原版清爽的浅色排期任务表](docs/screenshots/10-classic.png)](docs/screenshots/10-classic.png) | [![P5 红黑的排期任务表](docs/screenshots/02-tasks.png)](docs/screenshots/02-tasks.png) | [![战锤 40K 的铜框米白纸面与情况说明](docs/screenshots/11-warhammer.png)](docs/screenshots/11-warhammer.png) |
+| [![原版清爽排期任务表](docs/screenshots/tasks-classic.png)](docs/screenshots/tasks-classic.png) | [![P5 红黑排期任务表](docs/screenshots/tasks-phantom.png)](docs/screenshots/tasks-phantom.png) | [![战锤 40K 排期任务表](docs/screenshots/tasks-warhammer.png)](docs/screenshots/tasks-warhammer.png) |
+| 白底、细线和青绿选中态 | 红黑撞色、斜切页签和粗体标题 | 深色金属、旧金边线和暗红选中态 |
+| [![原版清爽情况说明](docs/screenshots/notes-classic.png)](docs/screenshots/notes-classic.png) | [![P5 红黑情况说明](docs/screenshots/notes-phantom.png)](docs/screenshots/notes-phantom.png) | [![战锤 40K 铜框米白纸面](docs/screenshots/notes-warhammer.png)](docs/screenshots/notes-warhammer.png) |
+
+上排是任务表，下排是情况说明。点击截图查看大图。在右上角「界面风格」切换时，项目、筛选条件和未提交的表单都会保留。
+
+**[查看项目介绍与三种风格的甘特图](docs/项目介绍.md)** · [下载交互式项目介绍](https://github.com/huangfuyaoming/project-workbench/raw/refs/heads/main/docs/project-overview.html) · [图文用户手册](docs/用户手册.md) · [全部文档](docs/README.md)
+
+[前后端设计](docs/前后端设计.md) · [数据保存与迁移](docs/数据保存与迁移.md) · [开发与运行](docs/开发与运行.md) · [离线手册](docs/user-manual.html)
 
 ## 功能
 
@@ -85,4 +87,3 @@ pnpm backup:source
 截图脚本只使用新建的临时演示数据。CI 执行测试、构建、真实界面操作与截图，生成可离线阅读的 HTML 手册。参见[开发与运行](docs/开发与运行.md)和[验证记录](docs/发布验证记录.md)。
 
 源码仓库不包含个人数据库、目录配置、浏览器资料、业务备份、依赖或安装包。尚未选择开源许可证；公开可见不等于已授予任意使用许可。P5、战锤界面为非官方风格实验，名称不表示官方关联。
-

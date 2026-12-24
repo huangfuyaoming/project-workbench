@@ -37,6 +37,7 @@ jobs:
           pnpm exec playwright install --with-deps chromium
       - run: pnpm screenshots
       - run: pnpm manual
+      - run: node scripts/build-showcase.mjs --check
       - run: pnpm validate:publication --with-screenshots
       - uses: actions/upload-artifact@v4
         with:
@@ -44,6 +45,7 @@ jobs:
           path: |
             docs/screenshots/
             docs/user-manual.html
+            docs/project-overview.html
           retention-days: 30
 
   publish-documentation:
@@ -65,7 +67,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/screenshots docs/user-manual.html
+          git add docs/screenshots docs/user-manual.html docs/project-overview.html
           if ! git diff --cached --quiet; then
             git commit -m 'docs: refresh verified screenshots and offline manual [skip ci]'
             git push origin HEAD:main
