@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T09:50:49.981Z",
+  "generatedAt": "2026-12-24T01:56:14.639Z",
   "data": "fresh synthetic demo only",
   "screenshots": [
     "01-projects.png",
@@ -13,7 +13,16 @@
     "08-data-directory.png",
     "09-themes.png",
     "10-classic.png",
-    "11-warhammer.png"
+    "11-warhammer.png",
+    "tasks-classic.png",
+    "tasks-phantom.png",
+    "tasks-warhammer.png",
+    "gantt-classic.png",
+    "gantt-phantom.png",
+    "gantt-warhammer.png",
+    "notes-classic.png",
+    "notes-phantom.png",
+    "notes-warhammer.png"
   ],
   "checks": [
     "UI task creation persisted",
@@ -22,6 +31,7 @@
     "Note autosave persisted",
     "Theme switch leaves business data unchanged",
     "Appearance persists across reload",
+    "Three themes compared on tasks, Gantt and notes with unchanged data",
     "No browser page errors"
   ],
   "result": "passed"
