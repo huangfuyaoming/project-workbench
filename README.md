@@ -4,7 +4,13 @@
 
 [图文用户手册](docs/用户手册.md) · [离线 HTML 手册](docs/user-manual.html) · [前后端设计](docs/前后端设计.md) · [数据保存与迁移](docs/数据保存与迁移.md) · [开发与运行](docs/开发与运行.md) · [全部文档](docs/README.md)
 
-![P5 红黑风格任务排期表](docs/screenshots/02-tasks.png)
+## 界面风格预览
+
+点击下方截图可查看大图。在工作台右上角选择「界面风格」即可切换，下次打开时会沿用你的选择。
+
+| 原版清爽 | P5 红黑 | 战锤 40K |
+| :---: | :---: | :---: |
+| [![原版清爽的浅色排期任务表](docs/screenshots/10-classic.png)](docs/screenshots/10-classic.png) | [![P5 红黑的排期任务表](docs/screenshots/02-tasks.png)](docs/screenshots/02-tasks.png) | [![战锤 40K 的铜框米白纸面与情况说明](docs/screenshots/11-warhammer.png)](docs/screenshots/11-warhammer.png) |
 
 ## 功能
 
